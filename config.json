@@ -3,7 +3,7 @@
     "currency": "PLN",
     "min_drop_for_re_alert_pln": 50,
     "max_date_samples_per_route": 2,
-    "use_serpapi_only_if_below_pln": 3200,
+    "use_serpapi_only_if_below_pln": 2800,
     "max_stops": 1
   },
   "transit_costs_pln": {
@@ -27,7 +27,7 @@
       "window_end": "2027-09-30",
       "min_days": 10,
       "max_days": 20,
-      "alert_threshold_pln": 3000,
+      "alert_threshold_pln": 2500,
       "max_stops": 1,
       "preferred_airline": ""
     }
