@@ -1,0 +1,39 @@
+name: Flight Scanner Auto-Run
+
+on:
+  schedule:
+    - cron: "0 7,13,19 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pobierz repozytorium
+        uses: actions/checkout@v4
+
+      - name: Konfiguracja Pythona
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalacja bibliotek
+        run: pip install -r requirements.txt
+
+      - name: Uruchomienie skanera Multi-API
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+          TRAVELPAYOUTS_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python aggregator.py
+
+      - name: Zapisz nowe ceny i historię w repozytorium
+        run: |
+          git config --local user.email "bot@github.com"
+          git config --local user.name "Flight Scanner Bot"
+          git add data/
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update flight prices" && git push)
