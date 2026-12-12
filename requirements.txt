@@ -1,2 +1,3 @@
 requests>=2.31.0
 fast-flights>=2.2
+typing_extensions>=4.12.0
