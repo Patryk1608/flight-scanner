@@ -81,14 +81,13 @@ def parse_price_to_pln(raw_price, rates: dict[str, float]) -> int | None:
     elif "USD" in upper or "$" in text:
         rate = rates.get("USD", 4.12)
     else:
-        # Gdy brak symbolu waluty (częste w fast-flights z serwerów US), przyjmujemy USD
         rate = rates.get("USD", 4.12)
 
     return round(amount * rate)
 
 
 def parse_stops(raw_stops) -> int:
-    """Zamienia liczbę przesiadek (int lub tekst np. 'Nonstop', '1 stop') na int."""
+    """Zamienia liczbę przesiadek na int."""
     if raw_stops is None:
         return 1
     if isinstance(raw_stops, int):
@@ -100,33 +99,34 @@ def parse_stops(raw_stops) -> int:
     return int(digits) if digits else 1
 
 
-def generate_date_pairs(start_str: str, end_str: str, min_days: int, max_days: int, max_samples: int = 3):
-    """Generuje równomiernie rozłożone pary (wylot, powrót) w zadanym oknie elastycznym."""
+def generate_date_pairs(start_str: str, end_str: str, min_days: int, max_days: int, max_samples: int = 2):
+    """Generuje pary (wylot, powrót) z twardym limitem powrotu najpóźniej w dniu end_str."""
     start = datetime.strptime(start_str, "%Y-%m-%d")
     end = datetime.strptime(end_str, "%Y-%m-%d")
     target_stay = (min_days + max_days) // 2
 
-    latest_depart = end - timedelta(days=min_days)
+    latest_depart = end - timedelta(days=target_stay)
     if latest_depart < start:
-        latest_depart = start
+        latest_depart = max(start, end - timedelta(days=min_days))
 
-    span_days = (latest_depart - start).days
+    span_days = max(0, (latest_depart - start).days)
     if max_samples <= 1 or span_days == 0:
         dep = start
-        ret = dep + timedelta(days=target_stay)
+        ret = min(end, dep + timedelta(days=target_stay))
         return [(dep.strftime("%Y-%m-%d"), ret.strftime("%Y-%m-%d"))]
 
     step = max(1, span_days // (max_samples - 1))
     pairs = []
     for i in range(max_samples):
         dep = start + timedelta(days=min(i * step, span_days))
-        ret = dep + timedelta(days=target_stay)
-        pairs.append((dep.strftime("%Y-%m-%d"), ret.strftime("%Y-%m-%d")))
+        ret = min(end, dep + timedelta(days=target_stay))
+        if (ret - dep).days >= min_days:
+            pairs.append((dep.strftime("%Y-%m-%d"), ret.strftime("%Y-%m-%d")))
     return list(dict.fromkeys(pairs))
 
 
 def fetch_fast_flights(origin: str, dest: str, depart: str, ret: str, rates: dict[str, float], max_stops: int) -> list[dict]:
-    """Źródło 1: Google Flights (bezpośredni scraping, 0 zł, bez limitu)."""
+    """Źródło 1: Google Flights wraz z wskaźnikiem poziomu ceny (low / typical / high)."""
     offers = []
     try:
         res = get_flights(
@@ -139,6 +139,9 @@ def fetch_fast_flights(origin: str, dest: str, depart: str, ret: str, rates: dic
             passengers=Passengers(adults=1),
             fetch_mode="fallback",
         )
+        # Google Flights zwraca 'low', 'typical' lub 'high' dla całej wyszukiwanej trasy
+        price_level = str(getattr(res, "current_price", "") or "").strip().lower()
+
         g_url = (
             f"https://www.google.com/travel/flights?q=Flights%20to%20{dest}"
             f"%20from%20{origin}%20on%20{depart}%20through%20{ret}&curr=PLN&hl=pl"
@@ -156,6 +159,7 @@ def fetch_fast_flights(origin: str, dest: str, depart: str, ret: str, rates: dic
                 "stops": stops,
                 "duration": getattr(f, "duration", "—"),
                 "price_pln": price,
+                "price_level": price_level,
                 "depart": depart,
                 "return": ret,
                 "url": g_url,
@@ -166,7 +170,7 @@ def fetch_fast_flights(origin: str, dest: str, depart: str, ret: str, rates: dic
 
 
 def fetch_serpapi(origin: str, dest: str, depart: str, ret: str, max_stops: int) -> list[dict]:
-    """Źródło 2: SerpApi Google Flights (250 darmowych zapytań/mies.)."""
+    """Źródło 2: SerpApi Google Flights (z obsługą price_insights)."""
     if not SERPAPI_KEY:
         return []
     offers = []
@@ -178,12 +182,13 @@ def fetch_serpapi(origin: str, dest: str, depart: str, ret: str, max_stops: int)
         "return_date": ret,
         "currency": "PLN",
         "hl": "pl",
-        "stops": max_stops + 1,  # SerpApi: 1 = Nonstop, 2 = 1 stop or fewer
+        "stops": max_stops + 1,
         "api_key": SERPAPI_KEY,
     }
     try:
         r = requests.get("https://serpapi.com/search.json", params=params, timeout=25).json()
         meta_url = r.get("search_metadata", {}).get("google_flights_url", "")
+        price_level = str(r.get("price_insights", {}).get("price_level", "")).strip().lower()
         flights = (r.get("best_flights") or []) + (r.get("other_flights") or [])
         for f in flights[:5]:
             legs = f.get("flights", [])
@@ -203,6 +208,7 @@ def fetch_serpapi(origin: str, dest: str, depart: str, ret: str, max_stops: int)
                 "stops": stops,
                 "duration": dur_str,
                 "price_pln": int(digits),
+                "price_level": price_level,
                 "depart": depart,
                 "return": ret,
                 "url": meta_url,
@@ -212,8 +218,8 @@ def fetch_serpapi(origin: str, dest: str, depart: str, ret: str, max_stops: int)
     return offers
 
 
-def fetch_travelpayouts(origin: str, dest: str, depart: str, ret: str, max_stops: int) -> list[dict]:
-    """Źródło 3: Travelpayouts / Aviasales Data API (agregatory OTA, bez limitu)."""
+def fetch_travelpayouts(origin: str, dest: str, depart: str, ret: str, window_end: str, min_days: int, max_days: int, max_stops: int) -> list[dict]:
+    """Źródło 3: Travelpayouts / Aviasales Data API."""
     if not TRAVELPAYOUTS_TOKEN:
         return []
     offers = []
@@ -225,7 +231,7 @@ def fetch_travelpayouts(origin: str, dest: str, depart: str, ret: str, max_stops
         "return_at": ret[:7],
         "currency": "pln",
         "sorting": "price",
-        "limit": 5,
+        "limit": 10,
         "token": TRAVELPAYOUTS_TOKEN,
     }
     try:
@@ -233,6 +239,13 @@ def fetch_travelpayouts(origin: str, dest: str, depart: str, ret: str, max_stops
         for item in r.get("data", []):
             stops = parse_stops(item.get("transfers", 1))
             if stops > max_stops:
+                continue
+            dep_str = item.get("departure_at", depart)[:10]
+            ret_str = item.get("return_at", ret)[:10]
+            if ret_str > window_end:
+                continue
+            stay_days = (datetime.strptime(ret_str, "%Y-%m-%d") - datetime.strptime(dep_str, "%Y-%m-%d")).days
+            if stay_days < min_days or stay_days > max_days:
                 continue
             raw_p = item.get("price")
             digits = "".join(ch for ch in str(raw_p) if ch.isdigit()) if raw_p is not None else ""
@@ -245,8 +258,9 @@ def fetch_travelpayouts(origin: str, dest: str, depart: str, ret: str, max_stops
                 "stops": stops,
                 "duration": f"{dur // 60}h {dur % 60}m" if dur else "—",
                 "price_pln": int(digits),
-                "depart": item.get("departure_at", depart)[:10],
-                "return": item.get("return_at", ret)[:10],
+                "price_level": "",
+                "depart": dep_str,
+                "return": ret_str,
                 "url": f"https://www.aviasales.com{item.get('link', '')}",
             })
     except Exception as e:
@@ -254,18 +268,14 @@ def fetch_travelpayouts(origin: str, dest: str, depart: str, ret: str, max_stops
     return offers
 
 
-def send_telegram_alert(route_key: str, offer: dict, threshold: int, avg_price: int | None):
+def send_telegram_alert(route_key: str, offer: dict, threshold: int, reason_line: str):
     if not TELEGRAM_TOKEN or not TELEGRAM_CHAT_ID:
         return
-    diff_txt = ""
-    if avg_price and avg_price > offer["price_pln"]:
-        pct = round((1 - offer["price_pln"] / avg_price) * 100)
-        diff_txt = f"📉 *-{pct}%* względem średniej ({avg_price} zł)\n"
 
     text = (
-        f"✈️ *OKAZJA LOTNICZA: {route_key}*\n"
-        f"💰 Cena: *{offer['price_pln']} zł* (Twój próg: {threshold} zł)\n"
-        f"{diff_txt}"
+        f"🔥 *OKAZJA / SPADEK CENY: {route_key}*\n"
+        f"💰 Cena teraz: *{offer['price_pln']} zł* (Próg: {threshold} zł)\n"
+        f"{reason_line}\n"
         f"📅 Termin: `{offer['depart']}` → `{offer['return']}`\n"
         f"🛫 Linia: {offer['airline']} | Przesiadki: {offer['stops']} | Czas: {offer['duration']}\n"
         f"🔎 Źródło: {offer['source']}\n"
@@ -295,19 +305,26 @@ def run_scan():
 
     now_iso = datetime.now().strftime("%Y-%m-%d %H:%M")
     today_str = datetime.now().strftime("%Y-%m-%d")
-    max_samples = settings.get("max_date_samples_per_route", 3)
+    max_samples = settings.get("max_date_samples_per_route", 2)
     serp_trigger = settings.get("use_serpapi_only_if_below_pln", 2800)
-    min_drop = settings.get("min_drop_for_re_alert_pln", 50)
+    min_drop_re_alert = settings.get("min_drop_for_re_alert_pln", 50)
     global_max_stops = settings.get("max_stops", 1)
+
+    # Okno kroczące: 7 dni oraz spadek o minimum 10%
+    rolling_window_days = settings.get("rolling_window_days", 7)
+    min_drop_pct_vs_avg = settings.get("min_drop_pct_vs_avg", 10)
 
     all_results = []
 
     for group in config.get("routes", []):
+        window_end = group["window_end"]
+        min_days = group["min_days"]
+        max_days = group["max_days"]
         date_pairs = generate_date_pairs(
             group["window_start"],
-            group["window_end"],
-            group["min_days"],
-            group["max_days"],
+            window_end,
+            min_days,
+            max_days,
             max_samples=max_samples,
         )
         threshold = group.get("alert_threshold_pln", 2500)
@@ -318,28 +335,35 @@ def run_scan():
                 route_key = f"{origin}-{dest}"
                 combined_offers = []
 
-                # 1. Travelpayouts (1 zapytanie na cały miesiąc)
-                combined_offers.extend(fetch_travelpayouts(origin, dest, date_pairs[0][0], date_pairs[0][1], max_stops))
+                # 1. Travelpayouts
+                combined_offers.extend(
+                    fetch_travelpayouts(origin, dest, date_pairs[0][0], date_pairs[0][1], window_end, min_days, max_days, max_stops)
+                )
 
-                # 2. Google Flights (fast-flights) dla próbek dat
+                # 2. Google Flights (fast-flights)
                 for dep, ret in date_pairs:
                     combined_offers.extend(fetch_fast_flights(origin, dest, dep, ret, rates, max_stops))
                     time.sleep(1.2)
 
-                # 3. SerpApi tylko gdy cena wygląda obiecująco
+                # 3. SerpApi
                 cheapest_so_far = min((o["price_pln"] for o in combined_offers), default=999999)
                 if SERPAPI_KEY and cheapest_so_far <= serp_trigger:
                     best_pair = min(combined_offers, key=lambda x: x["price_pln"])
                     combined_offers.extend(fetch_serpapi(origin, dest, best_pair["depart"], best_pair["return"], max_stops))
 
+                # Twardy filtr: powrót najpóźniej w window_end (2027-09-30) oraz max_stops
+                combined_offers = [
+                    o for o in combined_offers
+                    if o["return"] <= window_end and o["stops"] <= max_stops
+                ]
+
                 if not combined_offers:
                     continue
 
-                # Sortowanie od najtańszej oferty
                 combined_offers.sort(key=lambda x: x["price_pln"])
                 best = combined_offers[0]
 
-                # Aktualizacja historii cen (1 wpis na dzień z najniższą ceną)
+                # Aktualizacja historii cen (1 najniższa cena na dzień)
                 route_hist = history.get(route_key, [])
                 if route_hist and route_hist[-1]["date"] == today_str:
                     route_hist[-1]["price"] = min(route_hist[-1]["price"], best["price_pln"])
@@ -347,18 +371,41 @@ def run_scan():
                     route_hist.append({"date": today_str, "price": best["price_pln"]})
                 history[route_key] = route_hist[-90:]
 
-                prices_only = [h["price"] for h in history[route_key]]
-                avg_price = round(sum(prices_only) / len(prices_only))
-                min_hist = min(prices_only)
-                vs_avg_pct = round(((best["price_pln"] - avg_price) / avg_price) * 100) if avg_price else 0
+                # Średnia krocząca z ostatnich 7 poprzednich dni
+                prior_prices = [h["price"] for h in history[route_key][:-1]]
+                recent_7d_prices = prior_prices[-rolling_window_days:]
+                all_prices = [h["price"] for h in history[route_key]]
 
-                # Deduplikacja alertów na Telegrama (próg 2500 zł)
+                if recent_7d_prices:
+                    avg_7d = round(sum(recent_7d_prices) / len(recent_7d_prices))
+                else:
+                    avg_7d = best["price_pln"]
+
+                min_hist = min(all_prices)
+                vs_avg_pct = round(((best["price_pln"] - avg_7d) / avg_7d) * 100) if avg_7d else 0
+
+                # Decyzja o wysyłce alertu:
+                # A) Gdy mamy >= 7 dni własnej historii: spadek o min. 10% względem 7-dniowej średniej
+                # B) Gdy historia ma < 7 dni: natychmiastowy alert, jeśli API Google oznacza cenę jako "low"
+                should_alert = False
+                reason_line = ""
+
+                if len(recent_7d_prices) >= rolling_window_days:
+                    drop_pln = avg_7d - best["price_pln"]
+                    drop_pct = round((drop_pln / avg_7d) * 100) if avg_7d > 0 else 0
+                    if drop_pct >= min_drop_pct_vs_avg:
+                        should_alert = True
+                        reason_line = f"📉 Taniej o *-{drop_pln} zł (-{drop_pct}%)* od średniej z 7 dni ({avg_7d} zł)"
+                else:
+                    if best.get("price_level") == "low":
+                        should_alert = True
+                        reason_line = "📊 Google Flights oznacza tę cenę jako *NISKĄ (LOW)* dla tej trasy"
+
                 last_alert_price = notified.get(route_key, 999999)
-                if best["price_pln"] <= threshold and (last_alert_price - best["price_pln"]) >= min_drop:
-                    send_telegram_alert(route_key, best, threshold, avg_price)
+                if best["price_pln"] <= threshold and should_alert and (last_alert_price - best["price_pln"]) >= min_drop_re_alert:
+                    send_telegram_alert(route_key, best, threshold, reason_line)
                     notified[route_key] = best["price_pln"]
 
-                # Zestawienie najlepszej ceny z każdego źródła osobno
                 by_source = {}
                 for o in combined_offers:
                     src = o["source"]
@@ -373,7 +420,7 @@ def run_scan():
                     "best_offer": best,
                     "by_source": list(by_source.values()),
                     "stats": {
-                        "avg_price": avg_price,
+                        "avg_price": avg_7d,
                         "min_hist": min_hist,
                         "vs_avg_pct": vs_avg_pct,
                     },
