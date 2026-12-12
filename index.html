@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlightRadar Pro — Twój Skaner Lotów</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { background-color: #0b1120; color: #e2e8f0; font-family: system-ui, -apple-system, sans-serif; }
+    .glass { background: rgba(30, 41, 59, 0.72); backdrop-filter: blur(12px); border: 1px solid rgba(148, 163, 184, 0.14); }
+  </style>
+</head>
+<body class="min-h-screen p-4 md:p-8">
+  <div class="max-w-7xl mx-auto space-y-6">
+
+    <!-- Header -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <h1 class="text-2xl md:text-3xl font-bold text-white tracking-tight">✈️ FlightRadar Pro</h1>
+        <p class="text-slate-400 text-sm mt-1">Multi-API Skaner Okazji • Google Flights + SerpApi + Travelpayouts</p>
+      </div>
+      <div class="flex items-center gap-3 text-xs">
+        <span id="statusBadge" class="px-3 py-1.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+          Ładowanie danych...
+        </span>
+      </div>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="glass rounded-2xl p-4">
+        <div class="text-xs text-slate-400">Najtańszy lot ogółem</div>
+        <div id="kpiCheapest" class="text-2xl font-bold text-emerald-400 mt-1">—</div>
+        <div id="kpiCheapestRoute" class="text-xs text-slate-400 mt-1">—</div>
+      </div>
+      <div class="glass rounded-2xl p-4">
+        <div class="text-xs text-slate-400">Poniżej Twojego progu</div>
+        <div id="kpiDeals" class="text-2xl font-bold text-sky-400 mt-1">0</div>
+        <div class="text-xs text-slate-400 mt-1">aktywnych okazji</div>
+      </div>
+      <div class="glass rounded-2xl p-4">
+        <div class="text-xs text-slate-400">Śledzone trasy</div>
+        <div id="kpiTotal" class="text-2xl font-bold text-white mt-1">0</div>
+        <div class="text-xs text-slate-400 mt-1">kombinacji lotnisk</div>
+      </div>
+      <div class="glass rounded-2xl p-4">
+        <div class="text-xs text-slate-400">Ostatnia aktualizacja</div>
+        <div id="kpiUpdated" class="text-lg font-semibold text-amber-300 mt-1">—</div>
+        <div class="text-xs text-slate-400 mt-1">auto-skan 3× dziennie</div>
+      </div>
+    </div>
+
+    <!-- Filtry i Kalkulatory -->
+    <div class="glass rounded-2xl p-5 space-y-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Wylot</label>
+          <select id="filterOrigin" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white">
+            <option value="">Wszystkie lotniska</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Kierunek</label>
+          <select id="filterDest" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white">
+            <option value="">Wszystkie kierunki</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Max przesiadek</label>
+          <select id="filterStops" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white">
+            <option value="99">Dowolna liczba</option>
+            <option value="0">Bezpośredni (0)</option>
+            <option value="1" selected>Max 1 przesiadka</option>
+            <option value="2">Max 2 przesiadki</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Szukaj linii</label>
+          <input id="filterAirline" type="text" placeholder="np. Qatar, Emirates..."
+                 class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Sortowanie</label>
+          <select id="sortBy" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white">
+            <option value="effective_price">Cena końcowa (rosnąco)</option>
+            <option value="vs_avg">Największy spadek vs śr.</option>
+            <option value="depart">Data wylotu</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Przełączniki kalkulatorów -->
+      <div class="flex flex-wrap items-center gap-6 pt-3 border-t border-slate-700/60 text-sm">
+        <label class="flex items-center gap-2 cursor-pointer">
+          <input id="toggleStudent" type="checkbox" class="w-4 h-4 accent-sky-500 rounded" />
+          <span>🎓 Zniżka <b>Student Club (-5%)</b> dla Qatar Airways</span>
+        </label>
+        <label class="flex items-center gap-2 cursor-pointer">
+          <input id="toggleTransit" type="checkbox" class="w-4 h-4 accent-emerald-500 rounded" />
+          <span>🚆 Dolicz koszt dojazdu na lotnisko (z Wrocławia)</span>
+        </label>
+        <label class="flex items-center gap-2 cursor-pointer">
+          <input id="toggleOnlyDeals" type="checkbox" class="w-4 h-4 accent-amber-500 rounded" />
+          <span>🔥 Tylko oferty poniżej progu alertu</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Tabela wyników -->
+    <div class="glass rounded-2xl overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-slate-700/70 text-xs uppercase text-slate-400 bg-slate-900/50">
+              <th class="p-4">Trasa</th>
+              <th class="p-4">Termin</th>
+              <th class="p-4">Linia / Lot</th>
+              <th class="p-4">Porównanie źródeł</th>
+              <th class="p-4">Cena końcowa</th>
+              <th class="p-4">Trend</th>
+              <th class="p-4 text-right">Akcje</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody" class="divide-y divide-slate-800/80 text-sm"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Wykres historii cen -->
+    <div id="chartSection" class="glass rounded-2xl p-6 hidden">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h2 id="chartTitle" class="text-lg font-bold text-white">Historia cen</h2>
+          <p id="chartSubtitle" class="text-xs text-slate-400">Zmiany najniższej znalezionej ceny w czasie</p>
+        </div>
+        <button onclick="document.getElementById('chartSection').classList.add('hidden')"
+                class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300">
+          Zamknij wykres
+        </button>
+      </div>
+      <div class="h-64">
+        <canvas id="priceChart"></canvas>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    let rawData = null;
+    let chartInstance = null;
+
+    // Dane startowe (widoczne przed pierwszym uruchomieniem skryptu)
+    const DEMO_DATA = {
+      updated_at: "Tryb podglądu (uruchom GitHub Actions)",
+      transit_costs_pln: { WRO: 0, PRG: 220, BER: 250, WAW: 200, KRK: 180, CDG: 650 },
+      routes: [
+        {
+          route_key: "BER-HAN", origin: "BER", destination: "HAN", threshold_pln: 2750,
+          best_offer: { source: "Google Flights", airline: "Qatar Airways", stops: 1, duration: "16h 25m", price_pln: 2773, depart: "2027-09-13", return: "2027-09-27", url: "https://www.google.com/travel/flights" },
+          by_source: [
+            { source: "Google Flights", price_pln: 2773 },
+            { source: "Travelpayouts (OTA)", price_pln: 2890 }
+          ],
+          stats: { avg_price: 3050, min_hist: 2773, vs_avg_pct: -9 },
+          history: [{ date: "2026-12-01", price: 3120 }, { date: "2026-12-06", price: 2980 }, { date: "2026-12-12", price: 2773 }]
+        },
+        {
+          route_key: "PRG-HKT", origin: "PRG", destination: "HKT", threshold_pln: 2700,
+          best_offer: { source: "Google Flights", airline: "Qatar Airways", stops: 1, duration: "22h 00m", price_pln: 2803, depart: "2027-09-02", return: "2027-09-20", url: "https://www.google.com/travel/flights" },
+          by_source: [{ source: "Google Flights", price_pln: 2803 }],
+          stats: { avg_price: 3100, min_hist: 2803, vs_avg_pct: -10 },
+          history: [{ date: "2026-12-01", price: 3180 }, { date: "2026-12-06", price: 2950 }, { date: "2026-12-12", price: 2803 }]
+        },
+        {
+          route_key: "WAW-SEZ", origin: "WAW", destination: "SEZ", threshold_pln: 2900,
+          best_offer: { source: "Google Flights", airline: "Ethiopian Airlines", stops: 2, duration: "17h 00m", price_pln: 3254, depart: "2027-08-24", return: "2027-09-13", url: "https://www.google.com/travel/flights" },
+          by_source: [{ source: "Google Flights", price_pln: 3254 }, { source: "SerpApi (Google)", price_pln: 3254 }],
+          stats: { avg_price: 3500, min_hist: 3254, vs_avg_pct: -7 },
+          history: [{ date: "2026-12-01", price: 3550 }, { date: "2026-12-12", price: 3254 }]
+        }
+      ]
+    };
+
+    async function init() {
+      try {
+        const res = await fetch("data/flights_data.json?t=" + Date.now());
+        if (!res.ok) throw new Error("Brak pliku JSON");
+        rawData = await res.json();
+        document.getElementById("statusBadge").textContent = "● Dane na żywo";
+      } catch {
+        rawData = DEMO_DATA;
+        document.getElementById("statusBadge").textContent = "● Podgląd DEMO";
+        document.getElementById("statusBadge").className = "px-3 py-1.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30";
+      }
+      populateFilters();
+      render();
+    }
+
+    function populateFilters() {
+      const origins = [...new Set(rawData.routes.map(r => r.origin))].sort();
+      const dests = [...new Set(rawData.routes.map(r => r.destination))].sort();
+      const oSel = document.getElementById("filterOrigin");
+      const dSel = document.getElementById("filterDest");
+      origins.forEach(o => oSel.innerHTML += `<option value="${o}">${o}</option>`);
+      dests.forEach(d => dSel.innerHTML += `<option value="${d}">${d}</option>`);
+    }
+
+    function calcEffectivePrice(route) {
+      let price = route.best_offer.price_pln;
+      const useStudent = document.getElementById("toggleStudent").checked;
+      const useTransit = document.getElementById("toggleTransit").checked;
+
+      if (useStudent && route.best_offer.airline.toLowerCase().includes("qatar")) {
+        price = Math.round(price * 0.95);
+      }
+      if (useTransit) {
+        const transit = (rawData.transit_costs_pln || {})[route.origin] || 0;
+        price += transit;
+      }
+      return price;
+    }
+
+    function render() {
+      const fOrigin = document.getElementById("filterOrigin").value;
+      const fDest = document.getElementById("filterDest").value;
+      const fStops = parseInt(document.getElementById("filterStops").value, 10);
+      const fAirline = document.getElementById("filterAirline").value.toLowerCase().trim();
+      const onlyDeals = document.getElementById("toggleOnlyDeals").checked;
+      const sortBy = document.getElementById("sortBy").value;
+
+      let list = rawData.routes.map(r => ({
+        ...r,
+        effective_price: calcEffectivePrice(r)
+      })).filter(r => {
+        if (fOrigin && r.origin !== fOrigin) return false;
+        if (fDest && r.destination !== fDest) return false;
+        if (r.best_offer.stops > fStops) return false;
+        if (fAirline && !r.best_offer.airline.toLowerCase().includes(fAirline)) return false;
+        if (onlyDeals && r.effective_price > r.threshold_pln) return false;
+        return true;
+      });
+
+      if (sortBy === "effective_price") list.sort((a, b) => a.effective_price - b.effective_price);
+      if (sortBy === "vs_avg") list.sort((a, b) => a.stats.vs_avg_pct - b.stats.vs_avg_pct);
+      if (sortBy === "depart") list.sort((a, b) => a.best_offer.depart.localeCompare(b.best_offer.depart));
+
+      // KPI
+      document.getElementById("kpiTotal").textContent = list.length;
+      document.getElementById("kpiUpdated").textContent = rawData.updated_at;
+      const dealsCount = list.filter(r => r.effective_price <= r.threshold_pln).length;
+      document.getElementById("kpiDeals").textContent = dealsCount;
+      if (list.length > 0) {
+        const cheapest = [...list].sort((a, b) => a.effective_price - b.effective_price)[0];
+        document.getElementById("kpiCheapest").textContent = cheapest.effective_price.toLocaleString("pl-PL") + " zł";
+        document.getElementById("kpiCheapestRoute").textContent = `${cheapest.origin} → ${cheapest.destination} (${cheapest.best_offer.airline})`;
+      } else {
+        document.getElementById("kpiCheapest").textContent = "—";
+        document.getElementById("kpiCheapestRoute").textContent = "Brak wyników dla filtrów";
+      }
+
+      // Tabela
+      const tbody = document.getElementById("tableBody");
+      tbody.innerHTML = "";
+      list.forEach(r => {
+        const isDeal = r.effective_price <= r.threshold_pln;
+        const pct = r.stats.vs_avg_pct;
+        const pctBadge = pct < 0
+          ? `<span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 text-xs font-medium">${pct}% vs śr.</span>`
+          : `<span class="px-2 py-0.5 rounded-md bg-slate-700 text-slate-300 text-xs">+${pct}% vs śr.</span>`;
+
+        const sourcesHtml = r.by_source.map(s =>
+          `<div class="text-xs text-slate-300"><span class="text-slate-400">${s.source}:</span> <b>${s.price_pln} zł</b></div>`
+        ).join("");
+
+        tbody.innerHTML += `
+          <tr class="hover:bg-slate-800/40 transition">
+            <td class="p-4">
+              <div class="font-bold text-white text-base">${r.origin} → ${r.destination}</div>
+              <div class="text-xs text-slate-400">Próg alertu: ${r.threshold_pln} zł</div>
+            </td>
+            <td class="p-4">
+              <div class="text-slate-200 font-medium">${r.best_offer.depart}</div>
+              <div class="text-xs text-slate-400">powrót: ${r.best_offer.return}</div>
+            </td>
+            <td class="p-4">
+              <div class="text-white font-medium">${r.best_offer.airline}</div>
+              <div class="text-xs text-slate-400">${r.best_offer.stops} przesiadka • ${r.best_offer.duration}</div>
+            </td>
+            <td class="p-4 space-y-1">${sourcesHtml}</td>
+            <td class="p-4">
+              <div class="text-lg font-bold ${isDeal ? 'text-emerald-400' : 'text-white'}">
+                ${r.effective_price.toLocaleString("pl-PL")} zł
+              </div>
+              ${isDeal ? '<span class="text-[11px] text-emerald-300 font-semibold">🔥 OKAZJA</span>' : ''}
+            </td>
+            <td class="p-4">
+              ${pctBadge}
+              <div class="text-xs text-slate-400 mt-1">Min: ${r.stats.min_hist} zł</div>
+            </td>
+            <td class="p-4 text-right space-x-2 whitespace-nowrap">
+              <button onclick="showChart('${r.route_key}')"
+                      class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 border border-slate-700">
+                📈 Wykres
+              </button>
+              <a href="${r.best_offer.url}" target="_blank"
+                 class="inline-block px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-xs font-semibold text-white">
+                Sprawdź ↗
+              </a>
+            </td>
+          </tr>`;
+      });
+    }
+
+    function showChart(routeKey) {
+      const route = rawData.routes.find(r => r.route_key === routeKey);
+      if (!route) return;
+      document.getElementById("chartSection").classList.remove("hidden");
+      document.getElementById("chartTitle").textContent = `Historia cen: ${route.origin} → ${route.destination}`;
+      document.getElementById("chartSubtitle").textContent = `Średnia: ${route.stats.avg_price} zł • Minimum: ${route.stats.min_hist} zł • Próg alertu: ${route.threshold_pln} zł`;
+
+      const ctx = document.getElementById("priceChart").getContext("2d");
+      if (chartInstance) chartInstance.destroy();
+      chartInstance = new Chart(ctx, {
+        type: "line",
+        data: {
+          labels: route.history.map(h => h.date),
+          datasets: [{
+            label: "Najniższa cena (PLN)",
+            data: route.history.map(h => h.price),
+            borderColor: "#38bdf8",
+            backgroundColor: "rgba(56, 189, 248, 0.12)",
+            fill: true,
+            tension: 0.3,
+            pointRadius: 4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: "#cbd5e1" } } },
+          scales: {
+            x: { ticks: { color: "#94a3b8" }, grid: { color: "rgba(148,163,184,0.1)" } },
+            y: { ticks: { color: "#94a3b8" }, grid: { color: "rgba(148,163,184,0.1)" } }
+          }
+        }
+      });
+      document.getElementById("chartSection").scrollIntoView({ behavior: "smooth" });
+    }
+
+    ["filterOrigin", "filterDest", "filterStops", "filterAirline", "sortBy", "toggleStudent", "toggleTransit", "toggleOnlyDeals"]
+      .forEach(id => document.getElementById(id).addEventListener("input", render));
+
+    init();
+  </script>
+</body>
+</html>
