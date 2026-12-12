@@ -34,6 +34,72 @@ def save_json(path: Path, data):
         json.dump(data, f, ensure_ascii=False, indent=2)
 
 
+def get_nbp_rates() -> dict[str, float]:
+    """Pobiera aktualne średnie kursy walut z API NBP (z bezpiecznym fallbackiem)."""
+    rates = {
+        "PLN": 1.0,
+        "USD": 4.12,
+        "EUR": 4.32,
+        "GBP": 5.20,
+        "CZK": 0.172,
+    }
+    for code in ["USD", "EUR", "GBP", "CZK"]:
+        try:
+            resp = requests.get(
+                f"https://api.nbp.pl/api/exchangerates/rates/a/{code.lower()}/?format=json",
+                timeout=8,
+            )
+            if resp.status_code == 200:
+                mid = resp.json()["rates"][0]["mid"]
+                rates[code] = float(mid)
+        except Exception as e:
+            print(f"[NBP] Nie pobrano kursu {code}, używam fallbacku {rates[code]}: {e}")
+    print(f"[NBP] Kursy walut: USD={rates['USD']} zł, EUR={rates['EUR']} zł")
+    return rates
+
+
+def parse_price_to_pln(raw_price, rates: dict[str, float]) -> int | None:
+    """Wyciąga kwotę, rozpoznaje walutę i przelicza ją na PLN."""
+    if raw_price is None:
+        return None
+    text = str(raw_price).strip()
+    digits = "".join(ch for ch in text if ch.isdigit())
+    if not digits:
+        return None
+
+    amount = int(digits)
+    upper = text.upper()
+
+    if "PLN" in upper or "ZŁ" in text.lower():
+        rate = 1.0
+    elif "EUR" in upper or "€" in text:
+        rate = rates.get("EUR", 4.32)
+    elif "GBP" in upper or "£" in text:
+        rate = rates.get("GBP", 5.20)
+    elif "CZK" in upper or "KČ" in upper:
+        rate = rates.get("CZK", 0.172)
+    elif "USD" in upper or "$" in text:
+        rate = rates.get("USD", 4.12)
+    else:
+        # Gdy brak symbolu waluty (częste w fast-flights z serwerów US), przyjmujemy USD
+        rate = rates.get("USD", 4.12)
+
+    return round(amount * rate)
+
+
+def parse_stops(raw_stops) -> int:
+    """Zamienia liczbę przesiadek (int lub tekst np. 'Nonstop', '1 stop') na int."""
+    if raw_stops is None:
+        return 1
+    if isinstance(raw_stops, int):
+        return raw_stops
+    s = str(raw_stops).strip().lower()
+    if "nonstop" in s or "bezpośredni" in s or s == "0":
+        return 0
+    digits = "".join(ch for ch in s if ch.isdigit())
+    return int(digits) if digits else 1
+
+
 def generate_date_pairs(start_str: str, end_str: str, min_days: int, max_days: int, max_samples: int = 3):
     """Generuje równomiernie rozłożone pary (wylot, powrót) w zadanym oknie elastycznym."""
     start = datetime.strptime(start_str, "%Y-%m-%d")
@@ -59,14 +125,7 @@ def generate_date_pairs(start_str: str, end_str: str, min_days: int, max_days: i
     return list(dict.fromkeys(pairs))
 
 
-def parse_price(raw_price) -> int | None:
-    if raw_price is None:
-        return None
-    digits = "".join(ch for ch in str(raw_price) if ch.isdigit())
-    return int(digits) if digits else None
-
-
-def fetch_fast_flights(origin: str, dest: str, depart: str, ret: str) -> list[dict]:
+def fetch_fast_flights(origin: str, dest: str, depart: str, ret: str, rates: dict[str, float], max_stops: int) -> list[dict]:
     """Źródło 1: Google Flights (bezpośredni scraping, 0 zł, bez limitu)."""
     offers = []
     try:
@@ -84,14 +143,17 @@ def fetch_fast_flights(origin: str, dest: str, depart: str, ret: str) -> list[di
             f"https://www.google.com/travel/flights?q=Flights%20to%20{dest}"
             f"%20from%20{origin}%20on%20{depart}%20through%20{ret}&curr=PLN&hl=pl"
         )
-        for f in (res.flights or [])[:6]:
-            price = parse_price(getattr(f, "price", None))
+        for f in (res.flights or [])[:8]:
+            stops = parse_stops(getattr(f, "stops", 1))
+            if stops > max_stops:
+                continue
+            price = parse_price_to_pln(getattr(f, "price", None), rates)
             if not price:
                 continue
             offers.append({
                 "source": "Google Flights",
                 "airline": getattr(f, "name", "Nieznana"),
-                "stops": getattr(f, "stops", 1),
+                "stops": stops,
                 "duration": getattr(f, "duration", "—"),
                 "price_pln": price,
                 "depart": depart,
@@ -103,7 +165,7 @@ def fetch_fast_flights(origin: str, dest: str, depart: str, ret: str) -> list[di
     return offers
 
 
-def fetch_serpapi(origin: str, dest: str, depart: str, ret: str) -> list[dict]:
+def fetch_serpapi(origin: str, dest: str, depart: str, ret: str, max_stops: int) -> list[dict]:
     """Źródło 2: SerpApi Google Flights (250 darmowych zapytań/mies.)."""
     if not SERPAPI_KEY:
         return []
@@ -116,6 +178,7 @@ def fetch_serpapi(origin: str, dest: str, depart: str, ret: str) -> list[dict]:
         "return_date": ret,
         "currency": "PLN",
         "hl": "pl",
+        "stops": max_stops + 1,  # SerpApi: 1 = Nonstop, 2 = 1 stop or fewer
         "api_key": SERPAPI_KEY,
     }
     try:
@@ -123,19 +186,23 @@ def fetch_serpapi(origin: str, dest: str, depart: str, ret: str) -> list[dict]:
         meta_url = r.get("search_metadata", {}).get("google_flights_url", "")
         flights = (r.get("best_flights") or []) + (r.get("other_flights") or [])
         for f in flights[:5]:
-            price = parse_price(f.get("price"))
-            if not price:
-                continue
             legs = f.get("flights", [])
+            stops = max(0, len(legs) - 1)
+            if stops > max_stops:
+                continue
+            raw_p = f.get("price")
+            digits = "".join(ch for ch in str(raw_p) if ch.isdigit()) if raw_p is not None else ""
+            if not digits:
+                continue
             airlines = ", ".join(dict.fromkeys(leg.get("airline", "") for leg in legs if leg.get("airline")))
             total_min = f.get("total_duration", 0)
             dur_str = f"{total_min // 60}h {total_min % 60}m" if total_min else "—"
             offers.append({
                 "source": "SerpApi (Google)",
                 "airline": airlines or "Nieznana",
-                "stops": max(0, len(legs) - 1),
+                "stops": stops,
                 "duration": dur_str,
-                "price_pln": price,
+                "price_pln": int(digits),
                 "depart": depart,
                 "return": ret,
                 "url": meta_url,
@@ -145,7 +212,7 @@ def fetch_serpapi(origin: str, dest: str, depart: str, ret: str) -> list[dict]:
     return offers
 
 
-def fetch_travelpayouts(origin: str, dest: str, depart: str, ret: str) -> list[dict]:
+def fetch_travelpayouts(origin: str, dest: str, depart: str, ret: str, max_stops: int) -> list[dict]:
     """Źródło 3: Travelpayouts / Aviasales Data API (agregatory OTA, bez limitu)."""
     if not TRAVELPAYOUTS_TOKEN:
         return []
@@ -164,16 +231,20 @@ def fetch_travelpayouts(origin: str, dest: str, depart: str, ret: str) -> list[d
     try:
         r = requests.get(url, params=params, timeout=15).json()
         for item in r.get("data", []):
-            price = parse_price(item.get("price"))
-            if not price:
+            stops = parse_stops(item.get("transfers", 1))
+            if stops > max_stops:
+                continue
+            raw_p = item.get("price")
+            digits = "".join(ch for ch in str(raw_p) if ch.isdigit()) if raw_p is not None else ""
+            if not digits:
                 continue
             dur = item.get("duration", 0)
             offers.append({
                 "source": "Travelpayouts (OTA)",
                 "airline": item.get("airline", "N/A"),
-                "stops": item.get("transfers", 1),
+                "stops": stops,
                 "duration": f"{dur // 60}h {dur % 60}m" if dur else "—",
-                "price_pln": price,
+                "price_pln": int(digits),
                 "depart": item.get("departure_at", depart)[:10],
                 "return": item.get("return_at", ret)[:10],
                 "url": f"https://www.aviasales.com{item.get('link', '')}",
@@ -218,14 +289,16 @@ def send_telegram_alert(route_key: str, offer: dict, threshold: int, avg_price: 
 def run_scan():
     config = load_json(Path("config.json"), {})
     settings = config.get("settings", {})
+    rates = get_nbp_rates()
     history = load_json(HISTORY_FILE, {})
     notified = load_json(NOTIFIED_FILE, {})
 
     now_iso = datetime.now().strftime("%Y-%m-%d %H:%M")
     today_str = datetime.now().strftime("%Y-%m-%d")
     max_samples = settings.get("max_date_samples_per_route", 3)
-    serp_trigger = settings.get("use_serpapi_only_if_below_pln", 3200)
+    serp_trigger = settings.get("use_serpapi_only_if_below_pln", 2800)
     min_drop = settings.get("min_drop_for_re_alert_pln", 50)
+    global_max_stops = settings.get("max_stops", 1)
 
     all_results = []
 
@@ -237,7 +310,8 @@ def run_scan():
             group["max_days"],
             max_samples=max_samples,
         )
-        threshold = group.get("alert_threshold_pln", 3000)
+        threshold = group.get("alert_threshold_pln", 2500)
+        max_stops = group.get("max_stops", global_max_stops)
 
         for origin in group["origins"]:
             for dest in group["destinations"]:
@@ -245,18 +319,18 @@ def run_scan():
                 combined_offers = []
 
                 # 1. Travelpayouts (1 zapytanie na cały miesiąc)
-                combined_offers.extend(fetch_travelpayouts(origin, dest, date_pairs[0][0], date_pairs[0][1]))
+                combined_offers.extend(fetch_travelpayouts(origin, dest, date_pairs[0][0], date_pairs[0][1], max_stops))
 
                 # 2. Google Flights (fast-flights) dla próbek dat
                 for dep, ret in date_pairs:
-                    combined_offers.extend(fetch_fast_flights(origin, dest, dep, ret))
-                    time.sleep(1.2)  # delikatny odstęp przeciw blokadom
+                    combined_offers.extend(fetch_fast_flights(origin, dest, dep, ret, rates, max_stops))
+                    time.sleep(1.2)
 
-                # 3. SerpApi tylko gdy cena wygląda obiecująco (oszczędzanie limitu 250/mies.)
+                # 3. SerpApi tylko gdy cena wygląda obiecująco
                 cheapest_so_far = min((o["price_pln"] for o in combined_offers), default=999999)
                 if SERPAPI_KEY and cheapest_so_far <= serp_trigger:
                     best_pair = min(combined_offers, key=lambda x: x["price_pln"])
-                    combined_offers.extend(fetch_serpapi(origin, dest, best_pair["depart"], best_pair["return"]))
+                    combined_offers.extend(fetch_serpapi(origin, dest, best_pair["depart"], best_pair["return"], max_stops))
 
                 if not combined_offers:
                     continue
@@ -271,14 +345,14 @@ def run_scan():
                     route_hist[-1]["price"] = min(route_hist[-1]["price"], best["price_pln"])
                 else:
                     route_hist.append({"date": today_str, "price": best["price_pln"]})
-                history[route_key] = route_hist[-90:]  # trzymaj ostatnie 90 dni
+                history[route_key] = route_hist[-90:]
 
                 prices_only = [h["price"] for h in history[route_key]]
                 avg_price = round(sum(prices_only) / len(prices_only))
                 min_hist = min(prices_only)
                 vs_avg_pct = round(((best["price_pln"] - avg_price) / avg_price) * 100) if avg_price else 0
 
-                # Deduplikacja alertów na Telegrama
+                # Deduplikacja alertów na Telegrama (próg 2500 zł)
                 last_alert_price = notified.get(route_key, 999999)
                 if best["price_pln"] <= threshold and (last_alert_price - best["price_pln"]) >= min_drop:
                     send_telegram_alert(route_key, best, threshold, avg_price)
