@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-12 16:16",
+  "updated_at": "2026-12-12 16:26",
   "transit_costs_pln": {
     "WRO": 0,
-    "PRG": 220,
-    "BER": 250,
-    "WAW": 200,
+    "KTW": 140,
     "KRK": 180,
-    "CDG": 650
+    "WAW": 200,
+    "PRG": 220,
+    "BER": 250
   },
   "routes": []
 }
