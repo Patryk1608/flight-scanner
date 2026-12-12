@@ -1,0 +1,62 @@
+{
+  "settings": {
+    "currency": "PLN",
+    "min_drop_for_re_alert_pln": 50,
+    "max_date_samples_per_route": 3,
+    "use_serpapi_only_if_below_pln": 3200
+  },
+  "transit_costs_pln": {
+    "WRO": 0,
+    "PRG": 220,
+    "BER": 250,
+    "WAW": 200,
+    "KRK": 180,
+    "CDG": 650
+  },
+  "routes": [
+    {
+      "id": "prg-hkt",
+      "origins": ["PRG", "BER"],
+      "destinations": ["HKT", "BKK"],
+      "window_start": "2027-08-20",
+      "window_end": "2027-09-30",
+      "min_days": 12,
+      "max_days": 19,
+      "alert_threshold_pln": 2700,
+      "preferred_airline": "Qatar"
+    },
+    {
+      "id": "ber-vn-sin",
+      "origins": ["BER", "PRG"],
+      "destinations": ["HAN", "SGN", "SIN"],
+      "window_start": "2027-08-20",
+      "window_end": "2027-09-30",
+      "min_days": 12,
+      "max_days": 18,
+      "alert_threshold_pln": 2750,
+      "preferred_airline": "Qatar"
+    },
+    {
+      "id": "eu-rio",
+      "origins": ["WAW", "BER", "KRK"],
+      "destinations": ["GIG"],
+      "window_start": "2027-08-20",
+      "window_end": "2027-09-30",
+      "min_days": 12,
+      "max_days": 18,
+      "alert_threshold_pln": 3100,
+      "preferred_airline": ""
+    },
+    {
+      "id": "eu-islands",
+      "origins": ["WAW", "BER", "PRG", "CDG"],
+      "destinations": ["SEZ", "MRU"],
+      "window_start": "2027-08-20",
+      "window_end": "2027-09-30",
+      "min_days": 11,
+      "max_days": 18,
+      "alert_threshold_pln": 2900,
+      "preferred_airline": ""
+    }
+  ]
+}
