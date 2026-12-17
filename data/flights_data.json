@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17 13:51",
+  "updated_at": "2026-12-17 22:36",
   "transit_costs_pln": {
     "WRO": 0,
     "KTW": 140,
@@ -8,5 +8,63 @@
     "PRG": 220,
     "BER": 250
   },
-  "routes": []
+  "routes": [
+    {
+      "route_key": "KRK-KUL",
+      "origin": "KRK",
+      "destination": "KUL",
+      "threshold_pln": 2500,
+      "best_offer": {
+        "source": "Google Flights",
+        "airline": "Air Arabia",
+        "stops": 1,
+        "duration": "27 hr 50 min",
+        "price_pln": 3244,
+        "price_level": "typical",
+        "depart": "2027-09-15",
+        "return": "2027-09-30",
+        "url": "https://www.google.com/travel/flights?q=Flights%20to%20KUL%20from%20KRK%20on%202027-09-15%20through%202027-09-30&curr=PLN&hl=pl"
+      },
+      "by_source": [
+        {
+          "source": "Google Flights",
+          "airline": "Air Arabia",
+          "stops": 1,
+          "duration": "27 hr 50 min",
+          "price_pln": 3244,
+          "price_level": "typical",
+          "depart": "2027-09-15",
+          "return": "2027-09-30",
+          "url": "https://www.google.com/travel/flights?q=Flights%20to%20KUL%20from%20KRK%20on%202027-09-15%20through%202027-09-30&curr=PLN&hl=pl"
+        }
+      ],
+      "stats": {
+        "avg_price": 3250,
+        "min_hist": 3203,
+        "vs_avg_pct": 0
+      },
+      "history": [
+        {
+          "date": "2026-12-12",
+          "price": 3203
+        },
+        {
+          "date": "2026-12-14",
+          "price": 3207
+        },
+        {
+          "date": "2026-12-15",
+          "price": 3366
+        },
+        {
+          "date": "2026-12-16",
+          "price": 3226
+        },
+        {
+          "date": "2026-12-17",
+          "price": 3244
+        }
+      ]
+    }
+  ]
 }
