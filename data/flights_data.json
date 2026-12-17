@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16 17:38",
+  "updated_at": "2026-12-17 00:39",
   "transit_costs_pln": {
     "WRO": 0,
     "KTW": 140,
@@ -8,5 +8,185 @@
     "PRG": 220,
     "BER": 250
   },
-  "routes": []
+  "routes": [
+    {
+      "route_key": "PRG-CMB",
+      "origin": "PRG",
+      "destination": "CMB",
+      "threshold_pln": 2500,
+      "best_offer": {
+        "source": "Google Flights",
+        "airline": "Air Arabia",
+        "stops": 1,
+        "duration": "21 hr 30 min",
+        "price_pln": 3254,
+        "price_level": "typical",
+        "depart": "2027-08-15",
+        "return": "2027-08-30",
+        "url": "https://www.google.com/travel/flights?q=Flights%20to%20CMB%20from%20PRG%20on%202027-08-15%20through%202027-08-30&curr=PLN&hl=pl"
+      },
+      "by_source": [
+        {
+          "source": "Google Flights",
+          "airline": "Air Arabia",
+          "stops": 1,
+          "duration": "21 hr 30 min",
+          "price_pln": 3254,
+          "price_level": "typical",
+          "depart": "2027-08-15",
+          "return": "2027-08-30",
+          "url": "https://www.google.com/travel/flights?q=Flights%20to%20CMB%20from%20PRG%20on%202027-08-15%20through%202027-08-30&curr=PLN&hl=pl"
+        }
+      ],
+      "stats": {
+        "avg_price": 2898,
+        "min_hist": 2649,
+        "vs_avg_pct": 12
+      },
+      "history": [
+        {
+          "date": "2026-12-12",
+          "price": 2649
+        },
+        {
+          "date": "2026-12-13",
+          "price": 2649
+        },
+        {
+          "date": "2026-12-14",
+          "price": 3302
+        },
+        {
+          "date": "2026-12-15",
+          "price": 2653
+        },
+        {
+          "date": "2026-12-16",
+          "price": 3238
+        },
+        {
+          "date": "2026-12-17",
+          "price": 3254
+        }
+      ]
+    },
+    {
+      "route_key": "BER-GRU",
+      "origin": "BER",
+      "destination": "GRU",
+      "threshold_pln": 2500,
+      "best_offer": {
+        "source": "Google Flights",
+        "airline": "SWISS",
+        "stops": 1,
+        "duration": "14 hr 35 min",
+        "price_pln": 3696,
+        "price_level": "typical",
+        "depart": "2027-09-15",
+        "return": "2027-09-30",
+        "url": "https://www.google.com/travel/flights?q=Flights%20to%20GRU%20from%20BER%20on%202027-09-15%20through%202027-09-30&curr=PLN&hl=pl"
+      },
+      "by_source": [
+        {
+          "source": "Google Flights",
+          "airline": "SWISS",
+          "stops": 1,
+          "duration": "14 hr 35 min",
+          "price_pln": 3696,
+          "price_level": "typical",
+          "depart": "2027-09-15",
+          "return": "2027-09-30",
+          "url": "https://www.google.com/travel/flights?q=Flights%20to%20GRU%20from%20BER%20on%202027-09-15%20through%202027-09-30&curr=PLN&hl=pl"
+        }
+      ],
+      "stats": {
+        "avg_price": 3703,
+        "min_hist": 3696,
+        "vs_avg_pct": 0
+      },
+      "history": [
+        {
+          "date": "2026-12-12",
+          "price": 3703
+        },
+        {
+          "date": "2026-12-13",
+          "price": 3703
+        },
+        {
+          "date": "2026-12-14",
+          "price": 3699
+        },
+        {
+          "date": "2026-12-16",
+          "price": 3707
+        },
+        {
+          "date": "2026-12-17",
+          "price": 3696
+        }
+      ]
+    },
+    {
+      "route_key": "BER-CMB",
+      "origin": "BER",
+      "destination": "CMB",
+      "threshold_pln": 2500,
+      "best_offer": {
+        "source": "Google Flights",
+        "airline": "Condor, Etihad",
+        "stops": 1,
+        "duration": "24 hr 35 min",
+        "price_pln": 6230,
+        "price_level": "high",
+        "depart": "2027-08-15",
+        "return": "2027-08-30",
+        "url": "https://www.google.com/travel/flights?q=Flights%20to%20CMB%20from%20BER%20on%202027-08-15%20through%202027-08-30&curr=PLN&hl=pl"
+      },
+      "by_source": [
+        {
+          "source": "Google Flights",
+          "airline": "Condor, Etihad",
+          "stops": 1,
+          "duration": "24 hr 35 min",
+          "price_pln": 6230,
+          "price_level": "high",
+          "depart": "2027-08-15",
+          "return": "2027-08-30",
+          "url": "https://www.google.com/travel/flights?q=Flights%20to%20CMB%20from%20BER%20on%202027-08-15%20through%202027-08-30&curr=PLN&hl=pl"
+        }
+      ],
+      "stats": {
+        "avg_price": 5796,
+        "min_hist": 5435,
+        "vs_avg_pct": 7
+      },
+      "history": [
+        {
+          "date": "2026-12-12",
+          "price": 6422
+        },
+        {
+          "date": "2026-12-13",
+          "price": 5438
+        },
+        {
+          "date": "2026-12-14",
+          "price": 5438
+        },
+        {
+          "date": "2026-12-15",
+          "price": 5435
+        },
+        {
+          "date": "2026-12-16",
+          "price": 6248
+        },
+        {
+          "date": "2026-12-17",
+          "price": 6230
+        }
+      ]
+    }
+  ]
 }
