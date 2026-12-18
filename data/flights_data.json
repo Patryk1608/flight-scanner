@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18 13:28",
+  "updated_at": "2026-12-18 22:31",
   "transit_costs_pln": {
     "WRO": 0,
     "KTW": 140,
@@ -8,5 +8,226 @@
     "PRG": 220,
     "BER": 250
   },
-  "routes": []
+  "routes": [
+    {
+      "route_key": "WAW-HKT",
+      "origin": "WAW",
+      "destination": "HKT",
+      "threshold_pln": 2500,
+      "best_offer": {
+        "source": "Google Flights",
+        "airline": "Air Arabia",
+        "stops": 1,
+        "duration": "16 hr 35 min",
+        "price_pln": 4034,
+        "price_level": "high",
+        "depart": "2027-08-15",
+        "return": "2027-08-30",
+        "url": "https://www.google.com/travel/flights?q=Flights%20to%20HKT%20from%20WAW%20on%202027-08-15%20through%202027-08-30&curr=PLN&hl=pl"
+      },
+      "by_source": [
+        {
+          "source": "Google Flights",
+          "airline": "Air Arabia",
+          "stops": 1,
+          "duration": "16 hr 35 min",
+          "price_pln": 4034,
+          "price_level": "high",
+          "depart": "2027-08-15",
+          "return": "2027-08-30",
+          "url": "https://www.google.com/travel/flights?q=Flights%20to%20HKT%20from%20WAW%20on%202027-08-15%20through%202027-08-30&curr=PLN&hl=pl"
+        }
+      ],
+      "stats": {
+        "avg_price": 3614,
+        "min_hist": 3199,
+        "vs_avg_pct": 12
+      },
+      "history": [
+        {
+          "date": "2026-12-12",
+          "price": 4029
+        },
+        {
+          "date": "2026-12-13",
+          "price": 3199
+        },
+        {
+          "date": "2026-12-18",
+          "price": 4034
+        }
+      ]
+    },
+    {
+      "route_key": "BER-SIN",
+      "origin": "BER",
+      "destination": "SIN",
+      "threshold_pln": 2500,
+      "best_offer": {
+        "source": "Google Flights",
+        "airline": "Turkish Airlines",
+        "stops": 1,
+        "duration": "15 hr 55 min",
+        "price_pln": 4055,
+        "price_level": "typical",
+        "depart": "2027-08-15",
+        "return": "2027-08-30",
+        "url": "https://www.google.com/travel/flights?q=Flights%20to%20SIN%20from%20BER%20on%202027-08-15%20through%202027-08-30&curr=PLN&hl=pl"
+      },
+      "by_source": [
+        {
+          "source": "Google Flights",
+          "airline": "Turkish Airlines",
+          "stops": 1,
+          "duration": "15 hr 55 min",
+          "price_pln": 4055,
+          "price_level": "typical",
+          "depart": "2027-08-15",
+          "return": "2027-08-30",
+          "url": "https://www.google.com/travel/flights?q=Flights%20to%20SIN%20from%20BER%20on%202027-08-15%20through%202027-08-30&curr=PLN&hl=pl"
+        }
+      ],
+      "stats": {
+        "avg_price": 3203,
+        "min_hist": 2909,
+        "vs_avg_pct": 27
+      },
+      "history": [
+        {
+          "date": "2026-12-12",
+          "price": 2909
+        },
+        {
+          "date": "2026-12-13",
+          "price": 2909
+        },
+        {
+          "date": "2026-12-14",
+          "price": 4079
+        },
+        {
+          "date": "2026-12-15",
+          "price": 2914
+        },
+        {
+          "date": "2026-12-18",
+          "price": 4055
+        }
+      ]
+    },
+    {
+      "route_key": "KRK-ZNZ",
+      "origin": "KRK",
+      "destination": "ZNZ",
+      "threshold_pln": 2500,
+      "best_offer": {
+        "source": "Google Flights",
+        "airline": "flydubai",
+        "stops": 1,
+        "duration": "17 hr 5 min",
+        "price_pln": 4880,
+        "price_level": "typical",
+        "depart": "2027-08-15",
+        "return": "2027-08-30",
+        "url": "https://www.google.com/travel/flights?q=Flights%20to%20ZNZ%20from%20KRK%20on%202027-08-15%20through%202027-08-30&curr=PLN&hl=pl"
+      },
+      "by_source": [
+        {
+          "source": "Google Flights",
+          "airline": "flydubai",
+          "stops": 1,
+          "duration": "17 hr 5 min",
+          "price_pln": 4880,
+          "price_level": "typical",
+          "depart": "2027-08-15",
+          "return": "2027-08-30",
+          "url": "https://www.google.com/travel/flights?q=Flights%20to%20ZNZ%20from%20KRK%20on%202027-08-15%20through%202027-08-30&curr=PLN&hl=pl"
+        }
+      ],
+      "stats": {
+        "avg_price": 4506,
+        "min_hist": 4091,
+        "vs_avg_pct": 8
+      },
+      "history": [
+        {
+          "date": "2026-12-12",
+          "price": 4091
+        },
+        {
+          "date": "2026-12-13",
+          "price": 4918
+        },
+        {
+          "date": "2026-12-14",
+          "price": 4909
+        },
+        {
+          "date": "2026-12-15",
+          "price": 4108
+        },
+        {
+          "date": "2026-12-18",
+          "price": 4880
+        }
+      ]
+    },
+    {
+      "route_key": "BER-MEL",
+      "origin": "BER",
+      "destination": "MEL",
+      "threshold_pln": 2500,
+      "best_offer": {
+        "source": "Google Flights",
+        "airline": "Condor, Etihad",
+        "stops": 1,
+        "duration": "39 hr 20 min",
+        "price_pln": 7968,
+        "price_level": "typical",
+        "depart": "2027-09-15",
+        "return": "2027-09-30",
+        "url": "https://www.google.com/travel/flights?q=Flights%20to%20MEL%20from%20BER%20on%202027-09-15%20through%202027-09-30&curr=PLN&hl=pl"
+      },
+      "by_source": [
+        {
+          "source": "Google Flights",
+          "airline": "Condor, Etihad",
+          "stops": 1,
+          "duration": "39 hr 20 min",
+          "price_pln": 7968,
+          "price_level": "typical",
+          "depart": "2027-09-15",
+          "return": "2027-09-30",
+          "url": "https://www.google.com/travel/flights?q=Flights%20to%20MEL%20from%20BER%20on%202027-09-15%20through%202027-09-30&curr=PLN&hl=pl"
+        }
+      ],
+      "stats": {
+        "avg_price": 8358,
+        "min_hist": 7968,
+        "vs_avg_pct": -5
+      },
+      "history": [
+        {
+          "date": "2026-12-13",
+          "price": 8472
+        },
+        {
+          "date": "2026-12-14",
+          "price": 8463
+        },
+        {
+          "date": "2026-12-15",
+          "price": 8462
+        },
+        {
+          "date": "2026-12-16",
+          "price": 8033
+        },
+        {
+          "date": "2026-12-18",
+          "price": 7968
+        }
+      ]
+    }
+  ]
 }
