@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19 12:50",
+  "updated_at": "2026-12-19 17:23",
   "transit_costs_pln": {
     "WRO": 0,
     "KTW": 140,
@@ -8,5 +8,59 @@
     "PRG": 220,
     "BER": 250
   },
-  "routes": []
+  "routes": [
+    {
+      "route_key": "BER-MRU",
+      "origin": "BER",
+      "destination": "MRU",
+      "threshold_pln": 2500,
+      "best_offer": {
+        "source": "Google Flights",
+        "airline": "Condor",
+        "stops": 1,
+        "duration": "20 hr 40 min",
+        "price_pln": 4871,
+        "price_level": "typical",
+        "depart": "2027-09-15",
+        "return": "2027-09-30",
+        "url": "https://www.google.com/travel/flights?q=Flights%20to%20MRU%20from%20BER%20on%202027-09-15%20through%202027-09-30&curr=PLN&hl=pl"
+      },
+      "by_source": [
+        {
+          "source": "Google Flights",
+          "airline": "Condor",
+          "stops": 1,
+          "duration": "20 hr 40 min",
+          "price_pln": 4871,
+          "price_level": "typical",
+          "depart": "2027-09-15",
+          "return": "2027-09-30",
+          "url": "https://www.google.com/travel/flights?q=Flights%20to%20MRU%20from%20BER%20on%202027-09-15%20through%202027-09-30&curr=PLN&hl=pl"
+        }
+      ],
+      "stats": {
+        "avg_price": 6079,
+        "min_hist": 4871,
+        "vs_avg_pct": -20
+      },
+      "history": [
+        {
+          "date": "2026-12-12",
+          "price": 6600
+        },
+        {
+          "date": "2026-12-13",
+          "price": 6600
+        },
+        {
+          "date": "2026-12-14",
+          "price": 5038
+        },
+        {
+          "date": "2026-12-19",
+          "price": 4871
+        }
+      ]
+    }
+  ]
 }
