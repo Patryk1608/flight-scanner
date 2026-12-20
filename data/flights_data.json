@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20 12:56",
+  "updated_at": "2026-12-20 17:33",
   "transit_costs_pln": {
     "WRO": 0,
     "KTW": 140,
@@ -8,5 +8,120 @@
     "PRG": 220,
     "BER": 250
   },
-  "routes": []
+  "routes": [
+    {
+      "route_key": "BER-HKT",
+      "origin": "BER",
+      "destination": "HKT",
+      "threshold_pln": 2500,
+      "best_offer": {
+        "source": "Google Flights",
+        "airline": "Condor, Etihad",
+        "stops": 1,
+        "duration": "26 hr 25 min",
+        "price_pln": 3872,
+        "price_level": "typical",
+        "depart": "2027-08-15",
+        "return": "2027-08-30",
+        "url": "https://www.google.com/travel/flights?q=Flights%20to%20HKT%20from%20BER%20on%202027-08-15%20through%202027-08-30&curr=PLN&hl=pl"
+      },
+      "by_source": [
+        {
+          "source": "Google Flights",
+          "airline": "Condor, Etihad",
+          "stops": 1,
+          "duration": "26 hr 25 min",
+          "price_pln": 3872,
+          "price_level": "typical",
+          "depart": "2027-08-15",
+          "return": "2027-08-30",
+          "url": "https://www.google.com/travel/flights?q=Flights%20to%20HKT%20from%20BER%20on%202027-08-15%20through%202027-08-30&curr=PLN&hl=pl"
+        }
+      ],
+      "stats": {
+        "avg_price": 3156,
+        "min_hist": 2967,
+        "vs_avg_pct": 23
+      },
+      "history": [
+        {
+          "date": "2026-12-12",
+          "price": 3880
+        },
+        {
+          "date": "2026-12-13",
+          "price": 2971
+        },
+        {
+          "date": "2026-12-14",
+          "price": 2967
+        },
+        {
+          "date": "2026-12-15",
+          "price": 2977
+        },
+        {
+          "date": "2026-12-16",
+          "price": 2985
+        },
+        {
+          "date": "2026-12-20",
+          "price": 3872
+        }
+      ]
+    },
+    {
+      "route_key": "PRG-ZNZ",
+      "origin": "PRG",
+      "destination": "ZNZ",
+      "threshold_pln": 2500,
+      "best_offer": {
+        "source": "Google Flights",
+        "airline": "flydubai",
+        "stops": 1,
+        "duration": "16 hr 15 min",
+        "price_pln": 3997,
+        "price_level": "typical",
+        "depart": "2027-09-15",
+        "return": "2027-09-30",
+        "url": "https://www.google.com/travel/flights?q=Flights%20to%20ZNZ%20from%20PRG%20on%202027-09-15%20through%202027-09-30&curr=PLN&hl=pl"
+      },
+      "by_source": [
+        {
+          "source": "Google Flights",
+          "airline": "flydubai",
+          "stops": 1,
+          "duration": "16 hr 15 min",
+          "price_pln": 3997,
+          "price_level": "typical",
+          "depart": "2027-09-15",
+          "return": "2027-09-30",
+          "url": "https://www.google.com/travel/flights?q=Flights%20to%20ZNZ%20from%20PRG%20on%202027-09-15%20through%202027-09-30&curr=PLN&hl=pl"
+        }
+      ],
+      "stats": {
+        "avg_price": 3880,
+        "min_hist": 3818,
+        "vs_avg_pct": 3
+      },
+      "history": [
+        {
+          "date": "2026-12-13",
+          "price": 3818
+        },
+        {
+          "date": "2026-12-14",
+          "price": 3818
+        },
+        {
+          "date": "2026-12-15",
+          "price": 4005
+        },
+        {
+          "date": "2026-12-20",
+          "price": 3997
+        }
+      ]
+    }
+  ]
 }
