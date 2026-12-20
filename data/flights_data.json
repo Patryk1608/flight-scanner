@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19 21:46",
+  "updated_at": "2026-12-20 12:56",
   "transit_costs_pln": {
     "WRO": 0,
     "KTW": 140,
@@ -8,71 +8,5 @@
     "PRG": 220,
     "BER": 250
   },
-  "routes": [
-    {
-      "route_key": "PRG-CMB",
-      "origin": "PRG",
-      "destination": "CMB",
-      "threshold_pln": 2500,
-      "best_offer": {
-        "source": "Google Flights",
-        "airline": "Air Arabia",
-        "stops": 1,
-        "duration": "21 hr 30 min",
-        "price_pln": 3242,
-        "price_level": "typical",
-        "depart": "2027-08-15",
-        "return": "2027-08-30",
-        "url": "https://www.google.com/travel/flights?q=Flights%20to%20CMB%20from%20PRG%20on%202027-08-15%20through%202027-08-30&curr=PLN&hl=pl"
-      },
-      "by_source": [
-        {
-          "source": "Google Flights",
-          "airline": "Air Arabia",
-          "stops": 1,
-          "duration": "21 hr 30 min",
-          "price_pln": 3242,
-          "price_level": "typical",
-          "depart": "2027-08-15",
-          "return": "2027-08-30",
-          "url": "https://www.google.com/travel/flights?q=Flights%20to%20CMB%20from%20PRG%20on%202027-08-15%20through%202027-08-30&curr=PLN&hl=pl"
-        }
-      ],
-      "stats": {
-        "avg_price": 2958,
-        "min_hist": 2649,
-        "vs_avg_pct": 10
-      },
-      "history": [
-        {
-          "date": "2026-12-12",
-          "price": 2649
-        },
-        {
-          "date": "2026-12-13",
-          "price": 2649
-        },
-        {
-          "date": "2026-12-14",
-          "price": 3302
-        },
-        {
-          "date": "2026-12-15",
-          "price": 2653
-        },
-        {
-          "date": "2026-12-16",
-          "price": 3238
-        },
-        {
-          "date": "2026-12-17",
-          "price": 3254
-        },
-        {
-          "date": "2026-12-19",
-          "price": 3242
-        }
-      ]
-    }
-  ]
+  "routes": []
 }
