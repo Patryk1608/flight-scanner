@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24 23:17",
+  "updated_at": "2026-12-25 14:22",
   "transit_costs_pln": {
     "WRO": 0,
     "KTW": 140,
@@ -8,67 +8,5 @@
     "PRG": 220,
     "BER": 250
   },
-  "routes": [
-    {
-      "route_key": "WAW-MRU",
-      "origin": "WAW",
-      "destination": "MRU",
-      "threshold_pln": 2500,
-      "best_offer": {
-        "source": "Google Flights",
-        "airline": "Emirates",
-        "stops": 1,
-        "duration": "16 hr 15 min",
-        "price_pln": 4341,
-        "price_level": "typical",
-        "depart": "2027-09-15",
-        "return": "2027-09-30",
-        "url": "https://www.google.com/travel/flights?q=Flights%20to%20MRU%20from%20WAW%20on%202027-09-15%20through%202027-09-30&curr=PLN&hl=pl"
-      },
-      "by_source": [
-        {
-          "source": "Google Flights",
-          "airline": "Emirates",
-          "stops": 1,
-          "duration": "16 hr 15 min",
-          "price_pln": 4341,
-          "price_level": "typical",
-          "depart": "2027-09-15",
-          "return": "2027-09-30",
-          "url": "https://www.google.com/travel/flights?q=Flights%20to%20MRU%20from%20WAW%20on%202027-09-15%20through%202027-09-30&curr=PLN&hl=pl"
-        }
-      ],
-      "stats": {
-        "avg_price": 4348,
-        "min_hist": 4331,
-        "vs_avg_pct": 0
-      },
-      "history": [
-        {
-          "date": "2026-12-12",
-          "price": 4331
-        },
-        {
-          "date": "2026-12-13",
-          "price": 4331
-        },
-        {
-          "date": "2026-12-14",
-          "price": 4389
-        },
-        {
-          "date": "2026-12-15",
-          "price": 4337
-        },
-        {
-          "date": "2026-12-16",
-          "price": 4351
-        },
-        {
-          "date": "2026-12-24",
-          "price": 4341
-        }
-      ]
-    }
-  ]
+  "routes": []
 }
