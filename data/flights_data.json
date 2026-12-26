@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26 13:50",
+  "updated_at": "2026-12-26 22:30",
   "transit_costs_pln": {
     "WRO": 0,
     "KTW": 140,
@@ -8,5 +8,1195 @@
     "PRG": 220,
     "BER": 250
   },
-  "routes": []
+  "routes": [
+    {
+      "route_key": "WAW-SIN",
+      "origin": "WAW",
+      "destination": "SIN",
+      "threshold_pln": 2500,
+      "best_offer": {
+        "source": "Google Flights",
+        "airline": "Finnair",
+        "stops": 1,
+        "duration": "27 hr 35 min",
+        "price_pln": 3041,
+        "price_level": "typical",
+        "depart": "2027-09-15",
+        "return": "2027-09-30",
+        "url": "https://www.google.com/travel/flights?q=Flights%20to%20SIN%20from%20WAW%20on%202027-09-15%20through%202027-09-30&curr=PLN&hl=pl"
+      },
+      "by_source": [
+        {
+          "source": "Google Flights",
+          "airline": "Finnair",
+          "stops": 1,
+          "duration": "27 hr 35 min",
+          "price_pln": 3041,
+          "price_level": "typical",
+          "depart": "2027-09-15",
+          "return": "2027-09-30",
+          "url": "https://www.google.com/travel/flights?q=Flights%20to%20SIN%20from%20WAW%20on%202027-09-15%20through%202027-09-30&curr=PLN&hl=pl"
+        }
+      ],
+      "stats": {
+        "avg_price": 3512,
+        "min_hist": 3029,
+        "vs_avg_pct": -13
+      },
+      "history": [
+        {
+          "date": "2026-12-13",
+          "price": 3029
+        },
+        {
+          "date": "2026-12-14",
+          "price": 3984
+        },
+        {
+          "date": "2026-12-15",
+          "price": 3031
+        },
+        {
+          "date": "2026-12-16",
+          "price": 4002
+        },
+        {
+          "date": "2026-12-26",
+          "price": 3041
+        }
+      ]
+    },
+    {
+      "route_key": "WAW-CMB",
+      "origin": "WAW",
+      "destination": "CMB",
+      "threshold_pln": 2500,
+      "best_offer": {
+        "source": "Google Flights",
+        "airline": "Air Arabia",
+        "stops": 1,
+        "duration": "21 hr 45 min",
+        "price_pln": 3049,
+        "price_level": "typical",
+        "depart": "2027-08-15",
+        "return": "2027-08-30",
+        "url": "https://www.google.com/travel/flights?q=Flights%20to%20CMB%20from%20WAW%20on%202027-08-15%20through%202027-08-30&curr=PLN&hl=pl"
+      },
+      "by_source": [
+        {
+          "source": "Google Flights",
+          "airline": "Air Arabia",
+          "stops": 1,
+          "duration": "21 hr 45 min",
+          "price_pln": 3049,
+          "price_level": "typical",
+          "depart": "2027-08-15",
+          "return": "2027-08-30",
+          "url": "https://www.google.com/travel/flights?q=Flights%20to%20CMB%20from%20WAW%20on%202027-08-15%20through%202027-08-30&curr=PLN&hl=pl"
+        }
+      ],
+      "stats": {
+        "avg_price": 2924,
+        "min_hist": 2798,
+        "vs_avg_pct": 4
+      },
+      "history": [
+        {
+          "date": "2026-12-12",
+          "price": 3042
+        },
+        {
+          "date": "2026-12-13",
+          "price": 2798
+        },
+        {
+          "date": "2026-12-14",
+          "price": 3042
+        },
+        {
+          "date": "2026-12-16",
+          "price": 2815
+        },
+        {
+          "date": "2026-12-26",
+          "price": 3049
+        }
+      ]
+    },
+    {
+      "route_key": "WAW-BKK",
+      "origin": "WAW",
+      "destination": "BKK",
+      "threshold_pln": 2500,
+      "best_offer": {
+        "source": "Google Flights",
+        "airline": "Finnair",
+        "stops": 1,
+        "duration": "16 hr",
+        "price_pln": 3070,
+        "price_level": "high",
+        "depart": "2027-09-15",
+        "return": "2027-09-30",
+        "url": "https://www.google.com/travel/flights?q=Flights%20to%20BKK%20from%20WAW%20on%202027-09-15%20through%202027-09-30&curr=PLN&hl=pl"
+      },
+      "by_source": [
+        {
+          "source": "Google Flights",
+          "airline": "Finnair",
+          "stops": 1,
+          "duration": "16 hr",
+          "price_pln": 3070,
+          "price_level": "high",
+          "depart": "2027-09-15",
+          "return": "2027-09-30",
+          "url": "https://www.google.com/travel/flights?q=Flights%20to%20BKK%20from%20WAW%20on%202027-09-15%20through%202027-09-30&curr=PLN&hl=pl"
+        }
+      ],
+      "stats": {
+        "avg_price": 3544,
+        "min_hist": 3060,
+        "vs_avg_pct": -13
+      },
+      "history": [
+        {
+          "date": "2026-12-13",
+          "price": 4029
+        },
+        {
+          "date": "2026-12-15",
+          "price": 3060
+        },
+        {
+          "date": "2026-12-26",
+          "price": 3070
+        }
+      ]
+    },
+    {
+      "route_key": "PRG-MLE",
+      "origin": "PRG",
+      "destination": "MLE",
+      "threshold_pln": 2500,
+      "best_offer": {
+        "source": "Google Flights",
+        "airline": "flydubai",
+        "stops": 1,
+        "duration": "15 hr 10 min",
+        "price_pln": 3170,
+        "price_level": "high",
+        "depart": "2027-09-15",
+        "return": "2027-09-30",
+        "url": "https://www.google.com/travel/flights?q=Flights%20to%20MLE%20from%20PRG%20on%202027-09-15%20through%202027-09-30&curr=PLN&hl=pl"
+      },
+      "by_source": [
+        {
+          "source": "Google Flights",
+          "airline": "flydubai",
+          "stops": 1,
+          "duration": "15 hr 10 min",
+          "price_pln": 3170,
+          "price_level": "high",
+          "depart": "2027-09-15",
+          "return": "2027-09-30",
+          "url": "https://www.google.com/travel/flights?q=Flights%20to%20MLE%20from%20PRG%20on%202027-09-15%20through%202027-09-30&curr=PLN&hl=pl"
+        }
+      ],
+      "stats": {
+        "avg_price": 3240,
+        "min_hist": 3157,
+        "vs_avg_pct": -2
+      },
+      "history": [
+        {
+          "date": "2026-12-12",
+          "price": 3157
+        },
+        {
+          "date": "2026-12-13",
+          "price": 3405
+        },
+        {
+          "date": "2026-12-16",
+          "price": 3159
+        },
+        {
+          "date": "2026-12-26",
+          "price": 3170
+        }
+      ]
+    },
+    {
+      "route_key": "KRK-BKK",
+      "origin": "KRK",
+      "destination": "BKK",
+      "threshold_pln": 2500,
+      "best_offer": {
+        "source": "Google Flights",
+        "airline": "Air Arabia",
+        "stops": 1,
+        "duration": "15 hr 45 min",
+        "price_pln": 3224,
+        "price_level": "high",
+        "depart": "2027-09-15",
+        "return": "2027-09-30",
+        "url": "https://www.google.com/travel/flights?q=Flights%20to%20BKK%20from%20KRK%20on%202027-09-15%20through%202027-09-30&curr=PLN&hl=pl"
+      },
+      "by_source": [
+        {
+          "source": "Google Flights",
+          "airline": "Air Arabia",
+          "stops": 1,
+          "duration": "15 hr 45 min",
+          "price_pln": 3224,
+          "price_level": "high",
+          "depart": "2027-09-15",
+          "return": "2027-09-30",
+          "url": "https://www.google.com/travel/flights?q=Flights%20to%20BKK%20from%20KRK%20on%202027-09-15%20through%202027-09-30&curr=PLN&hl=pl"
+        }
+      ],
+      "stats": {
+        "avg_price": 3770,
+        "min_hist": 3224,
+        "vs_avg_pct": -14
+      },
+      "history": [
+        {
+          "date": "2026-12-13",
+          "price": 3517
+        },
+        {
+          "date": "2026-12-14",
+          "price": 4017
+        },
+        {
+          "date": "2026-12-15",
+          "price": 3520
+        },
+        {
+          "date": "2026-12-20",
+          "price": 4026
+        },
+        {
+          "date": "2026-12-26",
+          "price": 3224
+        }
+      ]
+    },
+    {
+      "route_key": "PRG-BKK",
+      "origin": "PRG",
+      "destination": "BKK",
+      "threshold_pln": 2500,
+      "best_offer": {
+        "source": "Google Flights",
+        "airline": "Air Arabia",
+        "stops": 1,
+        "duration": "16 hr 10 min",
+        "price_pln": 3419,
+        "price_level": "typical",
+        "depart": "2027-08-15",
+        "return": "2027-08-30",
+        "url": "https://www.google.com/travel/flights?q=Flights%20to%20BKK%20from%20PRG%20on%202027-08-15%20through%202027-08-30&curr=PLN&hl=pl"
+      },
+      "by_source": [
+        {
+          "source": "Google Flights",
+          "airline": "Air Arabia",
+          "stops": 1,
+          "duration": "16 hr 10 min",
+          "price_pln": 3419,
+          "price_level": "typical",
+          "depart": "2027-08-15",
+          "return": "2027-08-30",
+          "url": "https://www.google.com/travel/flights?q=Flights%20to%20BKK%20from%20PRG%20on%202027-08-15%20through%202027-08-30&curr=PLN&hl=pl"
+        }
+      ],
+      "stats": {
+        "avg_price": 2904,
+        "min_hist": 2327,
+        "vs_avg_pct": 18
+      },
+      "history": [
+        {
+          "date": "2026-12-12",
+          "price": 2327
+        },
+        {
+          "date": "2026-12-13",
+          "price": 3471
+        },
+        {
+          "date": "2026-12-15",
+          "price": 3487
+        },
+        {
+          "date": "2026-12-16",
+          "price": 2333
+        },
+        {
+          "date": "2026-12-26",
+          "price": 3419
+        }
+      ]
+    },
+    {
+      "route_key": "WAW-SEZ",
+      "origin": "WAW",
+      "destination": "SEZ",
+      "threshold_pln": 2500,
+      "best_offer": {
+        "source": "Google Flights",
+        "airline": "Etihad",
+        "stops": 1,
+        "duration": "17 hr 25 min",
+        "price_pln": 3494,
+        "price_level": "typical",
+        "depart": "2027-09-15",
+        "return": "2027-09-30",
+        "url": "https://www.google.com/travel/flights?q=Flights%20to%20SEZ%20from%20WAW%20on%202027-09-15%20through%202027-09-30&curr=PLN&hl=pl"
+      },
+      "by_source": [
+        {
+          "source": "Google Flights",
+          "airline": "Etihad",
+          "stops": 1,
+          "duration": "17 hr 25 min",
+          "price_pln": 3494,
+          "price_level": "typical",
+          "depart": "2027-09-15",
+          "return": "2027-09-30",
+          "url": "https://www.google.com/travel/flights?q=Flights%20to%20SEZ%20from%20WAW%20on%202027-09-15%20through%202027-09-30&curr=PLN&hl=pl"
+        }
+      ],
+      "stats": {
+        "avg_price": 3474,
+        "min_hist": 3471,
+        "vs_avg_pct": 1
+      },
+      "history": [
+        {
+          "date": "2026-12-12",
+          "price": 3471
+        },
+        {
+          "date": "2026-12-13",
+          "price": 3471
+        },
+        {
+          "date": "2026-12-14",
+          "price": 3471
+        },
+        {
+          "date": "2026-12-15",
+          "price": 3482
+        },
+        {
+          "date": "2026-12-26",
+          "price": 3494
+        }
+      ]
+    },
+    {
+      "route_key": "WAW-MLE",
+      "origin": "WAW",
+      "destination": "MLE",
+      "threshold_pln": 2500,
+      "best_offer": {
+        "source": "Google Flights",
+        "airline": "Etihad",
+        "stops": 1,
+        "duration": "14 hr 25 min",
+        "price_pln": 3618,
+        "price_level": "high",
+        "depart": "2027-09-15",
+        "return": "2027-09-30",
+        "url": "https://www.google.com/travel/flights?q=Flights%20to%20MLE%20from%20WAW%20on%202027-09-15%20through%202027-09-30&curr=PLN&hl=pl"
+      },
+      "by_source": [
+        {
+          "source": "Google Flights",
+          "airline": "Etihad",
+          "stops": 1,
+          "duration": "14 hr 25 min",
+          "price_pln": 3618,
+          "price_level": "high",
+          "depart": "2027-09-15",
+          "return": "2027-09-30",
+          "url": "https://www.google.com/travel/flights?q=Flights%20to%20MLE%20from%20WAW%20on%202027-09-15%20through%202027-09-30&curr=PLN&hl=pl"
+        }
+      ],
+      "stats": {
+        "avg_price": 3405,
+        "min_hist": 3294,
+        "vs_avg_pct": 6
+      },
+      "history": [
+        {
+          "date": "2026-12-12",
+          "price": 3294
+        },
+        {
+          "date": "2026-12-15",
+          "price": 3300
+        },
+        {
+          "date": "2026-12-16",
+          "price": 3620
+        },
+        {
+          "date": "2026-12-26",
+          "price": 3618
+        }
+      ]
+    },
+    {
+      "route_key": "KRK-SIN",
+      "origin": "KRK",
+      "destination": "SIN",
+      "threshold_pln": 2500,
+      "best_offer": {
+        "source": "Google Flights",
+        "airline": "Turkish Airlines",
+        "stops": 1,
+        "duration": "17 hr 10 min",
+        "price_pln": 3676,
+        "price_level": "typical",
+        "depart": "2027-08-15",
+        "return": "2027-08-30",
+        "url": "https://www.google.com/travel/flights?q=Flights%20to%20SIN%20from%20KRK%20on%202027-08-15%20through%202027-08-30&curr=PLN&hl=pl"
+      },
+      "by_source": [
+        {
+          "source": "Google Flights",
+          "airline": "Turkish Airlines",
+          "stops": 1,
+          "duration": "17 hr 10 min",
+          "price_pln": 3676,
+          "price_level": "typical",
+          "depart": "2027-08-15",
+          "return": "2027-08-30",
+          "url": "https://www.google.com/travel/flights?q=Flights%20to%20SIN%20from%20KRK%20on%202027-08-15%20through%202027-08-30&curr=PLN&hl=pl"
+        }
+      ],
+      "stats": {
+        "avg_price": 3676,
+        "min_hist": 3676,
+        "vs_avg_pct": 0
+      },
+      "history": [
+        {
+          "date": "2026-12-26",
+          "price": 3676
+        }
+      ]
+    },
+    {
+      "route_key": "KRK-MLE",
+      "origin": "KRK",
+      "destination": "MLE",
+      "threshold_pln": 2500,
+      "best_offer": {
+        "source": "Google Flights",
+        "airline": "flydubai",
+        "stops": 1,
+        "duration": "15 hr 5 min",
+        "price_pln": 3730,
+        "price_level": "high",
+        "depart": "2027-09-15",
+        "return": "2027-09-30",
+        "url": "https://www.google.com/travel/flights?q=Flights%20to%20MLE%20from%20KRK%20on%202027-09-15%20through%202027-09-30&curr=PLN&hl=pl"
+      },
+      "by_source": [
+        {
+          "source": "Google Flights",
+          "airline": "flydubai",
+          "stops": 1,
+          "duration": "15 hr 5 min",
+          "price_pln": 3730,
+          "price_level": "high",
+          "depart": "2027-09-15",
+          "return": "2027-09-30",
+          "url": "https://www.google.com/travel/flights?q=Flights%20to%20MLE%20from%20KRK%20on%202027-09-15%20through%202027-09-30&curr=PLN&hl=pl"
+        }
+      ],
+      "stats": {
+        "avg_price": 3407,
+        "min_hist": 3318,
+        "vs_avg_pct": 9
+      },
+      "history": [
+        {
+          "date": "2026-12-12",
+          "price": 3318
+        },
+        {
+          "date": "2026-12-13",
+          "price": 3318
+        },
+        {
+          "date": "2026-12-14",
+          "price": 3318
+        },
+        {
+          "date": "2026-12-15",
+          "price": 3740
+        },
+        {
+          "date": "2026-12-16",
+          "price": 3342
+        },
+        {
+          "date": "2026-12-26",
+          "price": 3730
+        }
+      ]
+    },
+    {
+      "route_key": "WAW-ZNZ",
+      "origin": "WAW",
+      "destination": "ZNZ",
+      "threshold_pln": 2500,
+      "best_offer": {
+        "source": "Google Flights",
+        "airline": "flydubai",
+        "stops": 1,
+        "duration": "16 hr 5 min",
+        "price_pln": 3880,
+        "price_level": "typical",
+        "depart": "2027-09-15",
+        "return": "2027-09-30",
+        "url": "https://www.google.com/travel/flights?q=Flights%20to%20ZNZ%20from%20WAW%20on%202027-09-15%20through%202027-09-30&curr=PLN&hl=pl"
+      },
+      "by_source": [
+        {
+          "source": "Google Flights",
+          "airline": "flydubai",
+          "stops": 1,
+          "duration": "16 hr 5 min",
+          "price_pln": 3880,
+          "price_level": "typical",
+          "depart": "2027-09-15",
+          "return": "2027-09-30",
+          "url": "https://www.google.com/travel/flights?q=Flights%20to%20ZNZ%20from%20WAW%20on%202027-09-15%20through%202027-09-30&curr=PLN&hl=pl"
+        }
+      ],
+      "stats": {
+        "avg_price": 4013,
+        "min_hist": 3872,
+        "vs_avg_pct": -3
+      },
+      "history": [
+        {
+          "date": "2026-12-12",
+          "price": 3872
+        },
+        {
+          "date": "2026-12-13",
+          "price": 3872
+        },
+        {
+          "date": "2026-12-14",
+          "price": 3876
+        },
+        {
+          "date": "2026-12-15",
+          "price": 4432
+        },
+        {
+          "date": "2026-12-26",
+          "price": 3880
+        }
+      ]
+    },
+    {
+      "route_key": "BER-HKT",
+      "origin": "BER",
+      "destination": "HKT",
+      "threshold_pln": 2500,
+      "best_offer": {
+        "source": "Google Flights",
+        "airline": "Condor, Etihad",
+        "stops": 1,
+        "duration": "26 hr 25 min",
+        "price_pln": 3897,
+        "price_level": "typical",
+        "depart": "2027-08-15",
+        "return": "2027-08-30",
+        "url": "https://www.google.com/travel/flights?q=Flights%20to%20HKT%20from%20BER%20on%202027-08-15%20through%202027-08-30&curr=PLN&hl=pl"
+      },
+      "by_source": [
+        {
+          "source": "Google Flights",
+          "airline": "Condor, Etihad",
+          "stops": 1,
+          "duration": "26 hr 25 min",
+          "price_pln": 3897,
+          "price_level": "typical",
+          "depart": "2027-08-15",
+          "return": "2027-08-30",
+          "url": "https://www.google.com/travel/flights?q=Flights%20to%20HKT%20from%20BER%20on%202027-08-15%20through%202027-08-30&curr=PLN&hl=pl"
+        }
+      ],
+      "stats": {
+        "avg_price": 3275,
+        "min_hist": 2967,
+        "vs_avg_pct": 19
+      },
+      "history": [
+        {
+          "date": "2026-12-12",
+          "price": 3880
+        },
+        {
+          "date": "2026-12-13",
+          "price": 2971
+        },
+        {
+          "date": "2026-12-14",
+          "price": 2967
+        },
+        {
+          "date": "2026-12-15",
+          "price": 2977
+        },
+        {
+          "date": "2026-12-16",
+          "price": 2985
+        },
+        {
+          "date": "2026-12-20",
+          "price": 3872
+        },
+        {
+          "date": "2026-12-26",
+          "price": 3897
+        }
+      ]
+    },
+    {
+      "route_key": "WAW-PUJ",
+      "origin": "WAW",
+      "destination": "PUJ",
+      "threshold_pln": 2500,
+      "best_offer": {
+        "source": "Google Flights",
+        "airline": "Lufthansa, Discover Airlines",
+        "stops": 1,
+        "duration": "28 hr 50 min",
+        "price_pln": 4661,
+        "price_level": "typical",
+        "depart": "2027-09-15",
+        "return": "2027-09-30",
+        "url": "https://www.google.com/travel/flights?q=Flights%20to%20PUJ%20from%20WAW%20on%202027-09-15%20through%202027-09-30&curr=PLN&hl=pl"
+      },
+      "by_source": [
+        {
+          "source": "Google Flights",
+          "airline": "Lufthansa, Discover Airlines",
+          "stops": 1,
+          "duration": "28 hr 50 min",
+          "price_pln": 4661,
+          "price_level": "typical",
+          "depart": "2027-09-15",
+          "return": "2027-09-30",
+          "url": "https://www.google.com/travel/flights?q=Flights%20to%20PUJ%20from%20WAW%20on%202027-09-15%20through%202027-09-30&curr=PLN&hl=pl"
+        }
+      ],
+      "stats": {
+        "avg_price": 4842,
+        "min_hist": 4268,
+        "vs_avg_pct": -4
+      },
+      "history": [
+        {
+          "date": "2026-12-12",
+          "price": 6426
+        },
+        {
+          "date": "2026-12-14",
+          "price": 4339
+        },
+        {
+          "date": "2026-12-15",
+          "price": 4337
+        },
+        {
+          "date": "2026-12-16",
+          "price": 4268
+        },
+        {
+          "date": "2026-12-26",
+          "price": 4661
+        }
+      ]
+    },
+    {
+      "route_key": "BER-MLE",
+      "origin": "BER",
+      "destination": "MLE",
+      "threshold_pln": 2500,
+      "best_offer": {
+        "source": "Google Flights",
+        "airline": "Condor, Etihad",
+        "stops": 1,
+        "duration": "18 hr 15 min",
+        "price_pln": 5209,
+        "price_level": "typical",
+        "depart": "2027-08-15",
+        "return": "2027-08-30",
+        "url": "https://www.google.com/travel/flights?q=Flights%20to%20MLE%20from%20BER%20on%202027-08-15%20through%202027-08-30&curr=PLN&hl=pl"
+      },
+      "by_source": [
+        {
+          "source": "Google Flights",
+          "airline": "Condor, Etihad",
+          "stops": 1,
+          "duration": "18 hr 15 min",
+          "price_pln": 5209,
+          "price_level": "typical",
+          "depart": "2027-08-15",
+          "return": "2027-08-30",
+          "url": "https://www.google.com/travel/flights?q=Flights%20to%20MLE%20from%20BER%20on%202027-08-15%20through%202027-08-30&curr=PLN&hl=pl"
+        }
+      ],
+      "stats": {
+        "avg_price": 5299,
+        "min_hist": 5178,
+        "vs_avg_pct": -2
+      },
+      "history": [
+        {
+          "date": "2026-12-12",
+          "price": 5397
+        },
+        {
+          "date": "2026-12-13",
+          "price": 5397
+        },
+        {
+          "date": "2026-12-15",
+          "price": 5390
+        },
+        {
+          "date": "2026-12-16",
+          "price": 5223
+        },
+        {
+          "date": "2026-12-20",
+          "price": 5178
+        },
+        {
+          "date": "2026-12-25",
+          "price": 5209
+        },
+        {
+          "date": "2026-12-26",
+          "price": 5209
+        }
+      ]
+    },
+    {
+      "route_key": "BER-DPS",
+      "origin": "BER",
+      "destination": "DPS",
+      "threshold_pln": 2500,
+      "best_offer": {
+        "source": "Google Flights",
+        "airline": "Qatar Airways",
+        "stops": 1,
+        "duration": "31 hr",
+        "price_pln": 5417,
+        "price_level": "typical",
+        "depart": "2027-08-15",
+        "return": "2027-08-30",
+        "url": "https://www.google.com/travel/flights?q=Flights%20to%20DPS%20from%20BER%20on%202027-08-15%20through%202027-08-30&curr=PLN&hl=pl"
+      },
+      "by_source": [
+        {
+          "source": "Google Flights",
+          "airline": "Qatar Airways",
+          "stops": 1,
+          "duration": "31 hr",
+          "price_pln": 5417,
+          "price_level": "typical",
+          "depart": "2027-08-15",
+          "return": "2027-08-30",
+          "url": "https://www.google.com/travel/flights?q=Flights%20to%20DPS%20from%20BER%20on%202027-08-15%20through%202027-08-30&curr=PLN&hl=pl"
+        }
+      ],
+      "stats": {
+        "avg_price": 4555,
+        "min_hist": 3781,
+        "vs_avg_pct": 19
+      },
+      "history": [
+        {
+          "date": "2026-12-13",
+          "price": 3781
+        },
+        {
+          "date": "2026-12-14",
+          "price": 5203
+        },
+        {
+          "date": "2026-12-15",
+          "price": 3781
+        },
+        {
+          "date": "2026-12-20",
+          "price": 5456
+        },
+        {
+          "date": "2026-12-26",
+          "price": 5417
+        }
+      ]
+    },
+    {
+      "route_key": "BER-CMB",
+      "origin": "BER",
+      "destination": "CMB",
+      "threshold_pln": 2500,
+      "best_offer": {
+        "source": "Google Flights",
+        "airline": "Condor, Etihad",
+        "stops": 1,
+        "duration": "18 hr 55 min",
+        "price_pln": 5521,
+        "price_level": "high",
+        "depart": "2027-09-15",
+        "return": "2027-09-30",
+        "url": "https://www.google.com/travel/flights?q=Flights%20to%20CMB%20from%20BER%20on%202027-09-15%20through%202027-09-30&curr=PLN&hl=pl"
+      },
+      "by_source": [
+        {
+          "source": "Google Flights",
+          "airline": "Condor, Etihad",
+          "stops": 1,
+          "duration": "18 hr 55 min",
+          "price_pln": 5521,
+          "price_level": "high",
+          "depart": "2027-09-15",
+          "return": "2027-09-30",
+          "url": "https://www.google.com/travel/flights?q=Flights%20to%20CMB%20from%20BER%20on%202027-09-15%20through%202027-09-30&curr=PLN&hl=pl"
+        }
+      ],
+      "stats": {
+        "avg_price": 5916,
+        "min_hist": 5435,
+        "vs_avg_pct": -7
+      },
+      "history": [
+        {
+          "date": "2026-12-12",
+          "price": 6422
+        },
+        {
+          "date": "2026-12-13",
+          "price": 5438
+        },
+        {
+          "date": "2026-12-14",
+          "price": 5438
+        },
+        {
+          "date": "2026-12-15",
+          "price": 5435
+        },
+        {
+          "date": "2026-12-16",
+          "price": 6248
+        },
+        {
+          "date": "2026-12-17",
+          "price": 6230
+        },
+        {
+          "date": "2026-12-20",
+          "price": 6198
+        },
+        {
+          "date": "2026-12-26",
+          "price": 5521
+        }
+      ]
+    },
+    {
+      "route_key": "WAW-MNL",
+      "origin": "WAW",
+      "destination": "MNL",
+      "threshold_pln": 2500,
+      "best_offer": {
+        "source": "Google Flights",
+        "airline": "Qatar Airways",
+        "stops": 1,
+        "duration": "22 hr 40 min",
+        "price_pln": 5637,
+        "price_level": "high",
+        "depart": "2027-08-15",
+        "return": "2027-08-30",
+        "url": "https://www.google.com/travel/flights?q=Flights%20to%20MNL%20from%20WAW%20on%202027-08-15%20through%202027-08-30&curr=PLN&hl=pl"
+      },
+      "by_source": [
+        {
+          "source": "Google Flights",
+          "airline": "Qatar Airways",
+          "stops": 1,
+          "duration": "22 hr 40 min",
+          "price_pln": 5637,
+          "price_level": "high",
+          "depart": "2027-08-15",
+          "return": "2027-08-30",
+          "url": "https://www.google.com/travel/flights?q=Flights%20to%20MNL%20from%20WAW%20on%202027-08-15%20through%202027-08-30&curr=PLN&hl=pl"
+        }
+      ],
+      "stats": {
+        "avg_price": 3224,
+        "min_hist": 2814,
+        "vs_avg_pct": 75
+      },
+      "history": [
+        {
+          "date": "2026-12-12",
+          "price": 4831
+        },
+        {
+          "date": "2026-12-13",
+          "price": 2814
+        },
+        {
+          "date": "2026-12-14",
+          "price": 2814
+        },
+        {
+          "date": "2026-12-15",
+          "price": 2827
+        },
+        {
+          "date": "2026-12-16",
+          "price": 2835
+        },
+        {
+          "date": "2026-12-26",
+          "price": 5637
+        }
+      ]
+    },
+    {
+      "route_key": "KRK-DPS",
+      "origin": "KRK",
+      "destination": "DPS",
+      "threshold_pln": 2500,
+      "best_offer": {
+        "source": "Google Flights",
+        "airline": "flydubai, Emirates",
+        "stops": 1,
+        "duration": "16 hr 35 min",
+        "price_pln": 5650,
+        "price_level": "typical",
+        "depart": "2027-08-15",
+        "return": "2027-08-30",
+        "url": "https://www.google.com/travel/flights?q=Flights%20to%20DPS%20from%20KRK%20on%202027-08-15%20through%202027-08-30&curr=PLN&hl=pl"
+      },
+      "by_source": [
+        {
+          "source": "Google Flights",
+          "airline": "flydubai, Emirates",
+          "stops": 1,
+          "duration": "16 hr 35 min",
+          "price_pln": 5650,
+          "price_level": "typical",
+          "depart": "2027-08-15",
+          "return": "2027-08-30",
+          "url": "https://www.google.com/travel/flights?q=Flights%20to%20DPS%20from%20KRK%20on%202027-08-15%20through%202027-08-30&curr=PLN&hl=pl"
+        }
+      ],
+      "stats": {
+        "avg_price": 5650,
+        "min_hist": 5650,
+        "vs_avg_pct": 0
+      },
+      "history": [
+        {
+          "date": "2026-12-26",
+          "price": 5650
+        }
+      ]
+    },
+    {
+      "route_key": "WAW-DPS",
+      "origin": "WAW",
+      "destination": "DPS",
+      "threshold_pln": 2500,
+      "best_offer": {
+        "source": "Google Flights",
+        "airline": "flydubai, Emirates",
+        "stops": 1,
+        "duration": "19 hr",
+        "price_pln": 5683,
+        "price_level": "typical",
+        "depart": "2027-08-15",
+        "return": "2027-08-30",
+        "url": "https://www.google.com/travel/flights?q=Flights%20to%20DPS%20from%20WAW%20on%202027-08-15%20through%202027-08-30&curr=PLN&hl=pl"
+      },
+      "by_source": [
+        {
+          "source": "Google Flights",
+          "airline": "flydubai, Emirates",
+          "stops": 1,
+          "duration": "19 hr",
+          "price_pln": 5683,
+          "price_level": "typical",
+          "depart": "2027-08-15",
+          "return": "2027-08-30",
+          "url": "https://www.google.com/travel/flights?q=Flights%20to%20DPS%20from%20WAW%20on%202027-08-15%20through%202027-08-30&curr=PLN&hl=pl"
+        }
+      ],
+      "stats": {
+        "avg_price": 5087,
+        "min_hist": 4666,
+        "vs_avg_pct": 12
+      },
+      "history": [
+        {
+          "date": "2026-12-12",
+          "price": 4699
+        },
+        {
+          "date": "2026-12-13",
+          "price": 4699
+        },
+        {
+          "date": "2026-12-14",
+          "price": 4666
+        },
+        {
+          "date": "2026-12-15",
+          "price": 6285
+        },
+        {
+          "date": "2026-12-26",
+          "price": 5683
+        }
+      ]
+    },
+    {
+      "route_key": "KRK-MRU",
+      "origin": "KRK",
+      "destination": "MRU",
+      "threshold_pln": 2500,
+      "best_offer": {
+        "source": "Google Flights",
+        "airline": "Lufthansa, Condor",
+        "stops": 1,
+        "duration": "16 hr 55 min",
+        "price_pln": 6942,
+        "price_level": "high",
+        "depart": "2027-09-15",
+        "return": "2027-09-30",
+        "url": "https://www.google.com/travel/flights?q=Flights%20to%20MRU%20from%20KRK%20on%202027-09-15%20through%202027-09-30&curr=PLN&hl=pl"
+      },
+      "by_source": [
+        {
+          "source": "Google Flights",
+          "airline": "Lufthansa, Condor",
+          "stops": 1,
+          "duration": "16 hr 55 min",
+          "price_pln": 6942,
+          "price_level": "high",
+          "depart": "2027-09-15",
+          "return": "2027-09-30",
+          "url": "https://www.google.com/travel/flights?q=Flights%20to%20MRU%20from%20KRK%20on%202027-09-15%20through%202027-09-30&curr=PLN&hl=pl"
+        }
+      ],
+      "stats": {
+        "avg_price": 7732,
+        "min_hist": 6819,
+        "vs_avg_pct": -10
+      },
+      "history": [
+        {
+          "date": "2026-12-12",
+          "price": 8616
+        },
+        {
+          "date": "2026-12-13",
+          "price": 6819
+        },
+        {
+          "date": "2026-12-14",
+          "price": 6823
+        },
+        {
+          "date": "2026-12-15",
+          "price": 8603
+        },
+        {
+          "date": "2026-12-16",
+          "price": 8623
+        },
+        {
+          "date": "2026-12-20",
+          "price": 6907
+        },
+        {
+          "date": "2026-12-26",
+          "price": 6942
+        }
+      ]
+    },
+    {
+      "route_key": "WAW-SYD",
+      "origin": "WAW",
+      "destination": "SYD",
+      "threshold_pln": 2500,
+      "best_offer": {
+        "source": "Google Flights",
+        "airline": "Qatar Airways, Virgin Australia",
+        "stops": 1,
+        "duration": "28 hr 45 min",
+        "price_pln": 7773,
+        "price_level": "typical",
+        "depart": "2027-08-15",
+        "return": "2027-08-30",
+        "url": "https://www.google.com/travel/flights?q=Flights%20to%20SYD%20from%20WAW%20on%202027-08-15%20through%202027-08-30&curr=PLN&hl=pl"
+      },
+      "by_source": [
+        {
+          "source": "Google Flights",
+          "airline": "Qatar Airways, Virgin Australia",
+          "stops": 1,
+          "duration": "28 hr 45 min",
+          "price_pln": 7773,
+          "price_level": "typical",
+          "depart": "2027-08-15",
+          "return": "2027-08-30",
+          "url": "https://www.google.com/travel/flights?q=Flights%20to%20SYD%20from%20WAW%20on%202027-08-15%20through%202027-08-30&curr=PLN&hl=pl"
+        }
+      ],
+      "stats": {
+        "avg_price": 6763,
+        "min_hist": 6645,
+        "vs_avg_pct": 15
+      },
+      "history": [
+        {
+          "date": "2026-12-12",
+          "price": 6645
+        },
+        {
+          "date": "2026-12-13",
+          "price": 6645
+        },
+        {
+          "date": "2026-12-14",
+          "price": 7000
+        },
+        {
+          "date": "2026-12-26",
+          "price": 7773
+        }
+      ]
+    }
+  ]
 }
