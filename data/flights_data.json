@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27 22:41",
+  "updated_at": "2026-12-28 17:19",
   "transit_costs_pln": {
     "WRO": 0,
     "KTW": 140,
@@ -8,5 +8,136 @@
     "PRG": 220,
     "BER": 250
   },
-  "routes": []
+  "routes": [
+    {
+      "route_key": "BER-SIN",
+      "origin": "BER",
+      "destination": "SIN",
+      "threshold_pln": 2500,
+      "best_offer": {
+        "source": "Google Flights",
+        "airline": "Turkish Airlines",
+        "stops": 1,
+        "duration": "15 hr 55 min",
+        "price_pln": 4052,
+        "price_level": "typical",
+        "depart": "2027-08-15",
+        "return": "2027-08-30",
+        "url": "https://www.google.com/travel/flights?q=Flights%20to%20SIN%20from%20BER%20on%202027-08-15%20through%202027-08-30&curr=PLN&hl=pl"
+      },
+      "by_source": [
+        {
+          "source": "Google Flights",
+          "airline": "Turkish Airlines",
+          "stops": 1,
+          "duration": "15 hr 55 min",
+          "price_pln": 4052,
+          "price_level": "typical",
+          "depart": "2027-08-15",
+          "return": "2027-08-30",
+          "url": "https://www.google.com/travel/flights?q=Flights%20to%20SIN%20from%20BER%20on%202027-08-15%20through%202027-08-30&curr=PLN&hl=pl"
+        }
+      ],
+      "stats": {
+        "avg_price": 3373,
+        "min_hist": 2909,
+        "vs_avg_pct": 20
+      },
+      "history": [
+        {
+          "date": "2026-12-12",
+          "price": 2909
+        },
+        {
+          "date": "2026-12-13",
+          "price": 2909
+        },
+        {
+          "date": "2026-12-14",
+          "price": 4079
+        },
+        {
+          "date": "2026-12-15",
+          "price": 2914
+        },
+        {
+          "date": "2026-12-18",
+          "price": 4055
+        },
+        {
+          "date": "2026-12-28",
+          "price": 4052
+        }
+      ]
+    },
+    {
+      "route_key": "BER-MLE",
+      "origin": "BER",
+      "destination": "MLE",
+      "threshold_pln": 2500,
+      "best_offer": {
+        "source": "Google Flights",
+        "airline": "Condor, Etihad",
+        "stops": 1,
+        "duration": "18 hr 15 min",
+        "price_pln": 5175,
+        "price_level": "typical",
+        "depart": "2027-08-15",
+        "return": "2027-08-30",
+        "url": "https://www.google.com/travel/flights?q=Flights%20to%20MLE%20from%20BER%20on%202027-08-15%20through%202027-08-30&curr=PLN&hl=pl"
+      },
+      "by_source": [
+        {
+          "source": "Google Flights",
+          "airline": "Condor, Etihad",
+          "stops": 1,
+          "duration": "18 hr 15 min",
+          "price_pln": 5175,
+          "price_level": "typical",
+          "depart": "2027-08-15",
+          "return": "2027-08-30",
+          "url": "https://www.google.com/travel/flights?q=Flights%20to%20MLE%20from%20BER%20on%202027-08-15%20through%202027-08-30&curr=PLN&hl=pl"
+        }
+      ],
+      "stats": {
+        "avg_price": 5286,
+        "min_hist": 5175,
+        "vs_avg_pct": -2
+      },
+      "history": [
+        {
+          "date": "2026-12-12",
+          "price": 5397
+        },
+        {
+          "date": "2026-12-13",
+          "price": 5397
+        },
+        {
+          "date": "2026-12-15",
+          "price": 5390
+        },
+        {
+          "date": "2026-12-16",
+          "price": 5223
+        },
+        {
+          "date": "2026-12-20",
+          "price": 5178
+        },
+        {
+          "date": "2026-12-25",
+          "price": 5209
+        },
+        {
+          "date": "2026-12-26",
+          "price": 5209
+        },
+        {
+          "date": "2026-12-28",
+          "price": 5175
+        }
+      ]
+    }
+  ]
 }
