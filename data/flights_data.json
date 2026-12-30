@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29 15:29",
+  "updated_at": "2026-12-29 23:58",
   "transit_costs_pln": {
     "WRO": 0,
     "KTW": 140,
@@ -8,5 +8,295 @@
     "PRG": 220,
     "BER": 250
   },
-  "routes": []
+  "routes": [
+    {
+      "route_key": "WAW-HKT",
+      "origin": "WAW",
+      "destination": "HKT",
+      "threshold_pln": 2500,
+      "best_offer": {
+        "source": "Google Flights",
+        "airline": "Air Arabia",
+        "stops": 1,
+        "duration": "29 hr 45 min",
+        "price_pln": 3198,
+        "price_level": "high",
+        "depart": "2027-09-15",
+        "return": "2027-09-30",
+        "url": "https://www.google.com/travel/flights?q=Flights%20to%20HKT%20from%20WAW%20on%202027-09-15%20through%202027-09-30&curr=PLN&hl=pl"
+      },
+      "by_source": [
+        {
+          "source": "Google Flights",
+          "airline": "Air Arabia",
+          "stops": 1,
+          "duration": "29 hr 45 min",
+          "price_pln": 3198,
+          "price_level": "high",
+          "depart": "2027-09-15",
+          "return": "2027-09-30",
+          "url": "https://www.google.com/travel/flights?q=Flights%20to%20HKT%20from%20WAW%20on%202027-09-15%20through%202027-09-30&curr=PLN&hl=pl"
+        }
+      ],
+      "stats": {
+        "avg_price": 3754,
+        "min_hist": 3198,
+        "vs_avg_pct": -15
+      },
+      "history": [
+        {
+          "date": "2026-12-12",
+          "price": 4029
+        },
+        {
+          "date": "2026-12-13",
+          "price": 3199
+        },
+        {
+          "date": "2026-12-18",
+          "price": 4034
+        },
+        {
+          "date": "2026-12-29",
+          "price": 3198
+        }
+      ]
+    },
+    {
+      "route_key": "WAW-SEZ",
+      "origin": "WAW",
+      "destination": "SEZ",
+      "threshold_pln": 2500,
+      "best_offer": {
+        "source": "Google Flights",
+        "airline": "Lufthansa, Discover Airlines",
+        "stops": 1,
+        "duration": "12 hr 35 min",
+        "price_pln": 4407,
+        "price_level": "typical",
+        "depart": "2027-08-15",
+        "return": "2027-08-30",
+        "url": "https://www.google.com/travel/flights?q=Flights%20to%20SEZ%20from%20WAW%20on%202027-08-15%20through%202027-08-30&curr=PLN&hl=pl"
+      },
+      "by_source": [
+        {
+          "source": "Google Flights",
+          "airline": "Lufthansa, Discover Airlines",
+          "stops": 1,
+          "duration": "12 hr 35 min",
+          "price_pln": 4407,
+          "price_level": "typical",
+          "depart": "2027-08-15",
+          "return": "2027-08-30",
+          "url": "https://www.google.com/travel/flights?q=Flights%20to%20SEZ%20from%20WAW%20on%202027-08-15%20through%202027-08-30&curr=PLN&hl=pl"
+        }
+      ],
+      "stats": {
+        "avg_price": 3478,
+        "min_hist": 3471,
+        "vs_avg_pct": 27
+      },
+      "history": [
+        {
+          "date": "2026-12-12",
+          "price": 3471
+        },
+        {
+          "date": "2026-12-13",
+          "price": 3471
+        },
+        {
+          "date": "2026-12-14",
+          "price": 3471
+        },
+        {
+          "date": "2026-12-15",
+          "price": 3482
+        },
+        {
+          "date": "2026-12-26",
+          "price": 3494
+        },
+        {
+          "date": "2026-12-29",
+          "price": 4407
+        }
+      ]
+    },
+    {
+      "route_key": "BER-ZNZ",
+      "origin": "BER",
+      "destination": "ZNZ",
+      "threshold_pln": 2500,
+      "best_offer": {
+        "source": "Google Flights",
+        "airline": "Condor",
+        "stops": 1,
+        "duration": "11 hr 55 min",
+        "price_pln": 5520,
+        "price_level": "typical",
+        "depart": "2027-08-15",
+        "return": "2027-08-30",
+        "url": "https://www.google.com/travel/flights?q=Flights%20to%20ZNZ%20from%20BER%20on%202027-08-15%20through%202027-08-30&curr=PLN&hl=pl"
+      },
+      "by_source": [
+        {
+          "source": "Google Flights",
+          "airline": "Condor",
+          "stops": 1,
+          "duration": "11 hr 55 min",
+          "price_pln": 5520,
+          "price_level": "typical",
+          "depart": "2027-08-15",
+          "return": "2027-08-30",
+          "url": "https://www.google.com/travel/flights?q=Flights%20to%20ZNZ%20from%20BER%20on%202027-08-15%20through%202027-08-30&curr=PLN&hl=pl"
+        }
+      ],
+      "stats": {
+        "avg_price": 5706,
+        "min_hist": 5520,
+        "vs_avg_pct": -3
+      },
+      "history": [
+        {
+          "date": "2026-12-15",
+          "price": 5700
+        },
+        {
+          "date": "2026-12-16",
+          "price": 5712
+        },
+        {
+          "date": "2026-12-29",
+          "price": 5520
+        }
+      ]
+    },
+    {
+      "route_key": "WAW-DPS",
+      "origin": "WAW",
+      "destination": "DPS",
+      "threshold_pln": 2500,
+      "best_offer": {
+        "source": "Google Flights",
+        "airline": "flydubai, Emirates",
+        "stops": 1,
+        "duration": "19 hr",
+        "price_pln": 5657,
+        "price_level": "typical",
+        "depart": "2027-08-15",
+        "return": "2027-08-30",
+        "url": "https://www.google.com/travel/flights?q=Flights%20to%20DPS%20from%20WAW%20on%202027-08-15%20through%202027-08-30&curr=PLN&hl=pl"
+      },
+      "by_source": [
+        {
+          "source": "Google Flights",
+          "airline": "flydubai, Emirates",
+          "stops": 1,
+          "duration": "19 hr",
+          "price_pln": 5657,
+          "price_level": "typical",
+          "depart": "2027-08-15",
+          "return": "2027-08-30",
+          "url": "https://www.google.com/travel/flights?q=Flights%20to%20DPS%20from%20WAW%20on%202027-08-15%20through%202027-08-30&curr=PLN&hl=pl"
+        }
+      ],
+      "stats": {
+        "avg_price": 5206,
+        "min_hist": 4666,
+        "vs_avg_pct": 9
+      },
+      "history": [
+        {
+          "date": "2026-12-12",
+          "price": 4699
+        },
+        {
+          "date": "2026-12-13",
+          "price": 4699
+        },
+        {
+          "date": "2026-12-14",
+          "price": 4666
+        },
+        {
+          "date": "2026-12-15",
+          "price": 6285
+        },
+        {
+          "date": "2026-12-26",
+          "price": 5683
+        },
+        {
+          "date": "2026-12-29",
+          "price": 5657
+        }
+      ]
+    },
+    {
+      "route_key": "WAW-MNL",
+      "origin": "WAW",
+      "destination": "MNL",
+      "threshold_pln": 2500,
+      "best_offer": {
+        "source": "Google Flights",
+        "airline": "Etihad",
+        "stops": 1,
+        "duration": "17 hr 15 min",
+        "price_pln": 5986,
+        "price_level": "typical",
+        "depart": "2027-08-15",
+        "return": "2027-08-30",
+        "url": "https://www.google.com/travel/flights?q=Flights%20to%20MNL%20from%20WAW%20on%202027-08-15%20through%202027-08-30&curr=PLN&hl=pl"
+      },
+      "by_source": [
+        {
+          "source": "Google Flights",
+          "airline": "Etihad",
+          "stops": 1,
+          "duration": "17 hr 15 min",
+          "price_pln": 5986,
+          "price_level": "typical",
+          "depart": "2027-08-15",
+          "return": "2027-08-30",
+          "url": "https://www.google.com/travel/flights?q=Flights%20to%20MNL%20from%20WAW%20on%202027-08-15%20through%202027-08-30&curr=PLN&hl=pl"
+        }
+      ],
+      "stats": {
+        "avg_price": 3626,
+        "min_hist": 2814,
+        "vs_avg_pct": 65
+      },
+      "history": [
+        {
+          "date": "2026-12-12",
+          "price": 4831
+        },
+        {
+          "date": "2026-12-13",
+          "price": 2814
+        },
+        {
+          "date": "2026-12-14",
+          "price": 2814
+        },
+        {
+          "date": "2026-12-15",
+          "price": 2827
+        },
+        {
+          "date": "2026-12-16",
+          "price": 2835
+        },
+        {
+          "date": "2026-12-26",
+          "price": 5637
+        },
+        {
+          "date": "2026-12-29",
+          "price": 5986
+        }
+      ]
+    }
+  ]
 }
